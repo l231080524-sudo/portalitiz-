@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIZ+ — Actividades</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="ITIZ+ · Inicio">
+          <div class="brand-mark">IT</div>
+          <div>
+            <div class="brand-name">ITIZ<span>+</span></div>
+            <div class="brand-subtitle">INST. TEC. IZTAPALAPA</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="mapa.html">Mapa</a><a href="horarios.html">Horarios</a>
+          <a href="carreras.html">Carreras</a>
+          <a href="tramites.html">Trámites</a>
+          <a href="actividades.html" aria-current="page">Actividades</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="login-wrap">
+          <a class="login-button" href="login.html" data-account-link>
+            <span class="user-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="login-label">Iniciar sesión</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="portal-page">
+      <header class="portal-hero">
+        <div class="portal-container">
+          <p class="portal-kicker">Portal estudiantil ITIZ+</p>
+          <h1>Actividades</h1>
+          <p class="portal-intro">Explora las opciones de inglés, créditos complementarios y actividades extracurriculares.</p>
+        </div>
+      </header>
+      <div class="portal-container portal-content">
+        <nav class="portal-guide" aria-label="Explorar actividades">
+          <a href="#ingles"><span class="portal-kicker">Idiomas</span><strong>Curso de inglés</strong><span>Consulta niveles, modalidades y opciones de estudio.</span></a>
+          <a href="#creditos"><span class="portal-kicker">Formación complementaria</span><strong>Créditos</strong><span>Explora opciones culturales y deportivas.</span></a>
+          <a href="#deportes"><span class="portal-kicker">Vida estudiantil</span><strong>Actividades extra</strong><span>Conoce deportes de conjunto, box y drones.</span></a>
+        </nav>
+        <p class="portal-notice">Consulta con el instituto la disponibilidad, los horarios y los requisitos del semestre.</p>
+        <article id="ingles" class="portal-card theme-map" aria-labelledby="ingles-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Idiomas</p>
+            <h2 id="ingles-titulo"><span aria-hidden="true">🌐</span> Curso de Inglés ITIZ+</h2>
+            <p>ITIZ+ Language Center</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Niveles disponibles</h3>
+              <ul>
+                <li>Desde nivel cero (sin conocimientos previos)</li>
+                <li>Avance progresivo hasta nivel intermedio (B1)</li>
+                <li>Nivel intermedio requerido para graduarse</li>
+                <li>Certificación Cambridge disponible al finalizar</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Modalidades</h3>
+              <ul>
+                <li>Normal: duración estándar por semestre</li>
+                <li>Intensivo: acelerado en 2 meses</li>
+                <li>Presencial: en salones del campus</li>
+                <li>En línea: plataforma virtual ITIZ+</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Información adicional</h3>
+              <ul>
+                <li>Grupos reducidos (máx. 20 alumnos)</li>
+                <li>Materiales incluidos en la cuota</li>
+                <li>Instructores certificados por Cambridge</li>
+                <li>Inicio con cada ciclo escolar</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <article id="creditos" class="portal-card theme-amber" aria-labelledby="creditos-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Créditos</p>
+            <h2 id="creditos-titulo"><span aria-hidden="true">🎓</span> Cursos para Créditos</h2>
+            <p>Culturales y Deportivos</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Créditos Culturales</h3>
+              <ul>
+                <li>Arte plástico y pintura</li>
+                <li>Fotografía y edición digital</li>
+                <li>Cine y apreciación cinematográfica</li>
+                <li>Música y expresión artística</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Créditos Deportivos</h3>
+              <ul>
+                <li>Educación Física general</li>
+                <li>Actividades deportivas programadas</li>
+                <li>Se imparten en la duela y canchas del campus</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Información general</h3>
+              <ul>
+                <li>Son obligatorios para titulación</li>
+                <li>Se imparten en los salones de créditos del campus</li>
+                <li>Inscripción por semestre con cupo limitado</li>
+                <li>Horarios matutinos y vespertinos disponibles</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <article id="deportes" class="portal-card theme-green" aria-labelledby="deportes-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Deportes</p>
+            <h2 id="deportes-titulo"><span aria-hidden="true">⚽</span> Cursos y Actividades Extras</h2>
+            <p>Deporte, Tecnología &amp; Cultura</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Deportes de conjunto</h3>
+              <ul>
+                <li>Fútbol — canchas del campus, martes y jueves</li>
+                <li>Voleibol — duela cubierta, lunes y miércoles</li>
+                <li>Básquetbol — canchas exteriores, viernes</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Deportes de combate y alta tecnología</h3>
+              <ul>
+                <li>Box — gimnasio polideportivo, martes y jueves</li>
+                <li>Drones — vuelo FPV y programación, sábados</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Cómo inscribirse</h3>
+              <ul>
+                <li>Registro en Servicios Escolares o en línea</li>
+                <li>Cupo limitado por disciplina</li>
+                <li>Abierto a todos los alumnos inscritos</li>
+                <li>Actividad extracurricular sin costo adicional</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <p class="portal-next">Solicita tu <a href="tramites.html#actividad">inscripción a actividades</a> o elige el <a href="tramites.html#ingles">trámite de Inglés</a>.</p>
+      </div>
+    </main>
+
+    <footer class="footer">© 2026 Instituto Tecnológico de Iztapalapa · ITIZ+ · Todos los derechos reservados</footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="session.js"></script>
+</body>
+</html>

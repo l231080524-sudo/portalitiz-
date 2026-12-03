@@ -1,105 +1,194 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oferta Educativa - ITIZ</title>
-    
-    <!-- Hojas de estilo -->
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="carreras.css">
-    
-    <!-- Librería de iconos y scripts generales del proyecto -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="app-shell.js" defer></script>
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIZ+ — Carreras</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="app">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="ITIZ+ · Inicio">
+          <div class="brand-mark">IT</div>
+          <div>
+            <div class="brand-name">ITIZ<span>+</span></div>
+            <div class="brand-subtitle">INST. TEC. IZTAPALAPA</div>
+          </div>
+        </a>
 
-    <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR (Para que se vea en esta pestaña) -->
-    <header class="site-header">
-        <nav class="navbar page-width" aria-label="Navegación principal">
-            <a class="brand" href="index.html" aria-label="ITIZ+ inicio">
-                <span class="brand-mark">IT</span>
-                <span><strong>ITIZ<span class="brand-plus">+</span></strong><small>INSTITUTO TECNOLÓGICO DE IZTAPALAPA</small></span>
-            </a>
-            <div class="nav-links">
-                <a href="index.html">Inicio</a>
-                <a class="is-current" href="carreras.html">Oferta educativa</a>
-                <a href="index.html#actividades">Actividades</a>
-                <a href="mapa.html">Mapa del campus</a>
-            </div>
-            <div class="nav-actions">
-                <button class="icon-button theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><i data-lucide="moon"></i></button>
-                <a class="account-link" href="login.html"><span class="avatar" data-avatar>IT</span><span data-account-label>Iniciar sesión</span></a>
-                <button class="icon-button menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false"><i data-lucide="menu"></i></button>
-            </div>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="mapa.html">Mapa</a><a href="horarios.html">Horarios</a>
+          <a href="carreras.html" aria-current="page">Carreras</a>
+          <a href="tramites.html">Trámites</a>
+          <a href="actividades.html">Actividades</a>
+          <a href="contacto.html">Contacto</a>
         </nav>
-        <div class="mobile-nav page-width" hidden>
-            <a href="index.html">Inicio</a>
-            <a href="carreras.html">Oferta educativa</a>
-            <a href="index.html#actividades">Actividades</a>
-            <a href="mapa.html">Mapa del campus</a>
+
+        <div class="login-wrap">
+          <a class="login-button" href="login.html" data-account-link>
+            <span class="user-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="login-label">Iniciar sesión</span>
+          </a>
         </div>
+      </div>
     </header>
 
-    <!-- 2. CONTENIDO PRINCIPAL (Tus tarjetas de carreras que me pasaste) -->
-    <main>
-        <section class="oferta-educativa" id="oferta-educativa" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
-            <div class="oferta-header">
-                <span class="etiqueta-sub">CRECE A TU MANERA</span>
-                <h2>Descubre lo que te mueve</h2>
-                <p>Formación, experiencias y herramientas para construir tu futuro.</p>
-            </div>
-
-            <!-- Contenedor de las tarjetas de las carreras -->
-            <div class="carreras-grid">
-                
-                <!-- Tarjeta 1: Sistemas Computacionales -->
-                <div class="card card-sistemas">
-                    <div class="card-content">
-                        <span class="badge">INGENIERÍA</span>
-                        <h3>Sistemas Computacionales</h3>
-                        <p>Software, datos e ideas que conectan al mundo.</p>
-                    </div>
-                    <a href="#" class="card-link">Explorar carrera ↗</a>
-                </div>
-
-                <!-- Tarjeta 2: Ingeniería Mecatrónica -->
-                <div class="card card-mecatronica">
-                    <div class="card-content">
-                        <span class="badge">INGENIERÍA</span>
-                        <h3>Ingeniería Mecatrónica</h3>
-                        <p>Diseña soluciones inteligentes para los retos reales.</p>
-                    </div>
-                    <a href="#" class="card-link">Explorar carrera ↗</a>
-                </div>
-
-                <!-- Tarjeta 3: Gestión Empresarial -->
-                <div class="card card-gestion">
-                    <div class="card-content">
-                        <span class="badge">LICENCIATURA</span>
-                        <h3>Gestión Empresarial</h3>
-                        <p>Impulsa proyectos, organizaciones y nuevas ideas.</p>
-                    </div>
-                    <a href="#" class="card-link">Explorar carrera ↗</a>
-                </div>
-
-            </div>
-        </section>
+    <main class="portal-page">
+      <header class="portal-hero">
+        <div class="portal-container">
+          <p class="portal-kicker">Portal estudiantil ITIZ+</p>
+          <h1>Carreras</h1>
+          <p class="portal-intro">Consulta las áreas de formación y las salidas profesionales de cada programa.</p>
+        </div>
+      </header>
+      <div class="portal-container portal-content">
+        <nav class="portal-guide" aria-label="Explorar carreras">
+          <a href="#sistemas"><span class="portal-kicker">Software y datos</span><strong>Sistemas Computacionales</strong><span>Desarrollo de aplicaciones, redes y análisis de datos.</span></a>
+          <a href="#mecatronica"><span class="portal-kicker">Industria y tecnología</span><strong>Mecatrónica</strong><span>Diseño, electrónica y automatización de procesos.</span></a>
+          <a href="#gestion"><span class="portal-kicker">Administración y finanzas</span><strong>Gestión Empresarial</strong><span>Proyectos, finanzas y emprendimiento.</span></a>
+          <a href="#industrial"><span class="portal-kicker">Producción y calidad</span><strong>Ingeniería Industrial</strong><span>Manufactura, logística y mejora de procesos.</span></a>
+        </nav>
+        <p class="portal-notice">Información orientativa. Consulta los <a class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php">planes de estudio y perfiles oficiales</a>.</p>
+        <article id="sistemas" class="portal-card theme-blue" aria-labelledby="sistemas-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Ingeniería</p>
+            <h2 id="sistemas-titulo"><span aria-hidden="true">💻</span> Ing. en Sistemas Computacionales</h2>
+            <p>Computacionales</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Descripción</h3>
+              <ul>
+                <li>Duración: 9 semestres</li>
+                <li>Modalidad: Presencial</li>
+                <li>Sede: Campus ITIZ+ — Iztapalapa, CDMX</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Áreas de formación</h3>
+              <ul>
+                <li>Desarrollo de software y aplicaciones web/móvil</li>
+                <li>Redes y telecomunicaciones (Cisco)</li>
+                <li>Bases de datos relacionales y NoSQL</li>
+                <li>Inteligencia Artificial y Machine Learning</li>
+                <li>Seguridad informática y ciberseguridad</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Campo laboral</h3>
+              <ul>
+                <li>Desarrollador de software full-stack</li>
+                <li>Administrador de redes y sistemas</li>
+                <li>Analista de datos e IA</li>
+                <li>Consultor en TI</li>
+                <li>Emprendedor tecnológico</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <article id="mecatronica" class="portal-card theme-green" aria-labelledby="mecatronica-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Ingeniería</p>
+            <h2 id="mecatronica-titulo"><span aria-hidden="true">⚙️</span> Ingeniería en Mecatrónica</h2>
+            <p>Automatización &amp; Robótica</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Descripción</h3>
+              <ul>
+                <li>Duración: 9 semestres</li>
+                <li>Modalidad: Presencial</li>
+                <li>Sede: Campus ITIZ+ — Iztapalapa, CDMX</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Áreas de formación</h3>
+              <ul>
+                <li>Diseño y manufactura de sistemas mecánicos</li>
+                <li>Electrónica analógica y digital</li>
+                <li>Programación de PLCs y microcontroladores</li>
+                <li>Robótica industrial y colaborativa</li>
+                <li>Automatización de procesos industriales</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Campo laboral</h3>
+              <ul>
+                <li>Ingeniero de automatización industrial</li>
+                <li>Diseñador de robots y sistemas CNC</li>
+                <li>Técnico en mantenimiento de plantas</li>
+                <li>Desarrollador de productos mecatrónicos</li>
+                <li>Consultor en Industria 4.0</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <article id="gestion" class="portal-card theme-purple" aria-labelledby="gestion-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Licenciatura</p>
+            <h2 id="gestion-titulo">Ingeniería en Gestión Empresarial</h2>
+            <p>Administración &amp; Finanzas</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section>
+              <h3>Descripción</h3>
+              <ul>
+                <li>Duración: 9 semestres</li>
+                <li>Modalidad: Presencial</li>
+                <li>Sede: Campus ITIZ+ — Iztapalapa, CDMX</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Áreas de formación</h3>
+              <ul>
+                <li>Administración de empresas y proyectos</li>
+                <li>Contabilidad y finanzas corporativas</li>
+                <li>Mercadotecnia y ventas digitales</li>
+                <li>Derecho empresarial y laboral</li>
+                <li>Emprendimiento e innovación</li>
+              </ul>
+            </section>
+            <section>
+              <h3>Campo laboral</h3>
+              <ul>
+                <li>Gerente o director de empresa</li>
+                <li>Consultor de negocios y estrategia</li>
+                <li>Analista financiero</li>
+                <li>Emprendedor y fundador de startups</li>
+                <li>Gestor en sector público o privado</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+        <article id="industrial" class="portal-card theme-map" aria-labelledby="industrial-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Ingeniería</p>
+            <h2 id="industrial-titulo">Ingeniería Industrial</h2>
+            <p>Manufactura, logística y calidad</p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section><h3>Qué estudias</h3><p>Procesos de producción, distribución de instalaciones y organización del trabajo.</p></section>
+            <section><h3>Qué aprendes a resolver</h3><p>Cómo mejorar procesos con herramientas de estadística, calidad y planeación de operaciones.</p></section>
+            <section><h3>Dónde puedes aplicarlo</h3><p>Manufactura, operaciones, logística y sistemas de calidad en empresas de bienes y servicios.</p></section>
+          </div>
+        </article>
+        <p class="portal-next">¿Ya elegiste una carrera? <a href="tramites.html#ingreso">Completa tu solicitud de ingreso</a>.</p>
+      </div>
     </main>
 
-    <!-- 3. PIE DE PÁGINA -->
-    <footer class="site-footer">
-        <div class="page-width footer-inner">
-            <a class="brand footer-brand" href="index.html">
-                <span class="brand-mark">IT</span>
-                <span><strong>ITIZ<span class="brand-plus">+</span></strong><small>COMUNIDAD ESTUDIANTIL</small></span>
-            </a>
-            <p>Instituto Tecnológico de Iztapalapa · Ciudad de México</p>
-            <a href="mapa.html">Conoce tu campus <i data-lucide="arrow-up-right"></i></a>
-        </div>
-    </footer>
+    <footer class="footer">© 2026 Instituto Tecnológico de Iztapalapa · ITIZ+ · Todos los derechos reservados</footer>
+  </div>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="session.js"></script>
 </body>
 </html>

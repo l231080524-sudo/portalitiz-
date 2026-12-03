@@ -1,24 +1,21 @@
-# ITIZ+ — portal estático para la comunidad
+# ITIZ+ · Portal estudiantil
 
-## Páginas y archivos
+Sirve esta carpeta como sitio estático y abre `index.html`. El menú enlaza a las páginas independientes de mapa, carreras, trámites, actividades y contacto. El mapa conserva la búsqueda, los pines, el zoom y el trazado de rutas.
 
-- `index.html`, `styles.css` y `script.js`: dashboard, oferta educativa, actividades y detalles de las carreras con SweetAlert2.
-- `mapa.html`, `mapa.css` y `mapa.js`: mapa independiente, selectores de origen/destino, invertir ruta, filtros, búsqueda, trazado esquemático, zoom y arrastre.
-- `login.html`, `login.css` y `login.js`: inicio de sesión, registro, recuperación y cierre de sesión con Supabase Auth y SweetAlert2.
-- `app-shell.js`: tema claro/oscuro, perfil de navegación y cliente Supabase compartido.
-- `mapa.png`: imagen del plano del campus utilizada por el mapa.
-- `supabase_setup.sql`: trigger, políticas y RPC de matrícula incluidos para configurar el proyecto.
+## Acceso estudiantil
 
-## Ejecución
+`supabase-client.js` centraliza la URL y la clave publicable del proyecto Supabase. El formulario permite entrar con correo o número de control y carga el catálogo de carreras de la base de datos.
 
-Sirve la carpeta desde IntelliJ o con cualquier servidor HTTP estático para evitar restricciones del navegador al autenticar desde `file://`. No requiere compilación ni `npm install`. Para autenticación real, configura el proyecto Supabase y ejecuta `supabase_setup.sql` en SQL Editor.
+Si instalas el portal en otro proyecto Supabase:
 
-El proyecto usa una publishable key en el cliente; nunca coloques una service-role key en los archivos web. Conserva Row Level Security (RLS) y las políticas apropiadas para tus tablas. La búsqueda de matrícula requiere la función RPC `get_auth_email_by_matricula`; el registro requiere la tabla `carreras` y el trigger configurado en el SQL.
+1. Configura su URL y su clave publicable en `supabase-client.js`.
+2. Ejecuta `supabase_setup.sql` en el editor SQL. El script prepara las tablas, los permisos de acceso, el trigger que crea el perfil del alumno al registrarse y la función de acceso por número de control. Carga el catálogo inicial cuando la tabla de carreras está vacía.
+3. Habilita el proveedor de correo en Auth y agrega la URL publicada de `login.html` a las URLs permitidas de redirección. Si la confirmación de correo está habilitada, el estudiante confirma su cuenta antes de ingresar.
 
-En Supabase > Authentication > URL Configuration, añade las URLs de despliegue permitidas para `login.html` y confirma el dominio de redirección del correo. El flujo informa al estudiante si debe confirmar el correo antes de iniciar sesión.
+## GitHub Pages
 
-El mapa y las rutas entre cualquier par de ubicaciones son guías esquemáticas derivadas del plano disponible, sin escala, distancias ni pasillos verificados. Los marcadores de espacios no etiquetados en el plano y el horario de atención de Servicios Escolares son referenciales: confirma ubicaciones, horarios y trámites con el instituto.
+Publica el contenido completo de esta carpeta, incluidos el plano y los scripts, como raíz del sitio. Si publicas la raíz de este repositorio, la entrada del portal está en `itiz_github_ready/index.html`.
 
-## Publicación
+## Solicitudes estudiantiles
 
-Publica la carpeta completa en GitHub Pages o en otro hosting estático, incluyendo `mapa.png`, `app-shell.js` y las tres páginas. Google Fonts, Lucide, Supabase y SweetAlert2 se cargan desde CDN y requieren conexión a internet.
+Ejecuta la versión actualizada de `supabase_setup.sql` en el proyecto Supabase configurado, incluso si las tablas ya existen. Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés en `public.solicitudes`. Cada cuenta puede crear y consultar sus propias solicitudes. El folio identifica el envío registrado para que Servicios Escolares pueda consultarlo en Supabase.

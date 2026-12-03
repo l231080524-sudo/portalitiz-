@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIZ+ — Trámites e inscripciones</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="ITIZ+ · Inicio">
+          <div class="brand-mark">IT</div>
+          <div>
+            <div class="brand-name">ITIZ<span>+</span></div>
+            <div class="brand-subtitle">INST. TEC. IZTAPALAPA</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html">Inicio</a>
+          <a href="mapa.html">Mapa</a><a href="horarios.html">Horarios</a>
+          <a href="carreras.html">Carreras</a>
+          <a href="tramites.html" aria-current="page">Trámites</a>
+          <a href="actividades.html">Actividades</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="login-wrap">
+          <a class="login-button" href="login.html" data-account-link>
+            <span class="user-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="login-label">Iniciar sesión</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="portal-page">
+      <header class="portal-hero">
+        <div class="portal-container">
+          <p class="portal-kicker">Portal estudiantil ITIZ+</p>
+          <h1>Trámites e inscripciones</h1>
+          <p class="portal-intro">Elige el trámite que necesitas y completa el formulario correspondiente.</p>
+        </div>
+      </header>
+      <div class="portal-container portal-content">
+        <p class="portal-notice">Para nuevo ingreso, consulta la convocatoria y el registro oficial del instituto. <a class="portal-action" href="#inscripciones">Consultar convocatoria</a>.</p>
+        <div class="request-picker">
+          <label for="request-type">Selecciona un trámite</label>
+          <select id="request-type">
+            <option value="">Elige una opción</option>
+            <option value="ingreso">Ingreso a una carrera</option>
+            <option value="actividad">Inscripción a actividades</option>
+            <option value="recuperacion">Recuperación de una materia</option>
+            <option value="ingles">Inscripción a Inglés</option>
+          </select>
+          <p id="career-status" role="status" hidden></p>
+        </div>
+        <p>Al enviar el formulario recibirás un folio para consultar tu solicitud con Servicios Escolares, donde se confirma la inscripción o recuperación.</p>
+        <div class="portal-notice" id="request-access">
+          <p>Para enviar una solicitud, inicia sesión. Cada envío se asocia con tu cuenta estudiantil.</p>
+          <a class="portal-action" href="login.html?volver=tramites">Ir al acceso estudiantil →</a>
+        </div>
+        <noscript><p class="portal-notice">Activa JavaScript para completar y enviar solicitudes.</p></noscript>
+        <article id="ingreso" class="portal-card theme-blue" aria-labelledby="ingreso-titulo" hidden>
+          <header class="portal-card-header">
+            <p class="portal-kicker">Solicitud 01</p>
+            <h2 id="ingreso-titulo">Ingreso a una carrera</h2>
+            <p>Selecciona la carrera y el ciclo para registrar tu interés. Para tramitar la ficha de admisión, usa el <a class="portal-header-link" href="https://www.iztapalapa.tecnm.mx/aspirantes/solicitud_ficha/solicitud_ficha.php">registro oficial de aspirantes ↗</a>.</p>
+          </header>
+          <div class="portal-card-body">
+            <form class="request-form" data-request="ingreso" method="post">
+              <fieldset>
+                <legend>Datos de la solicitud</legend>
+                <div class="request-fields">
+                  <label for="ingreso-carrera">Carrera
+                    <select id="ingreso-carrera" name="carrera" required data-career>
+                      <option value="">Selecciona una carrera</option>
+                      <option value="ISC">Sistemas Computacionales</option>
+                      <option value="IMCT">Mecatrónica</option>
+                      <option value="IGE">Gestión Empresarial</option>
+                      <option value="IIN">Ingeniería Industrial</option>
+                    </select>
+                  </label>
+                  <label for="ingreso-periodo">Periodo del ciclo
+                    <select id="ingreso-periodo" name="periodo" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="feb-jun">Febrero–junio</option>
+                      <option value="ago-dic">Agosto–diciembre</option>
+                    </select>
+                  </label>
+                  <label for="ingreso-anio">Año del ciclo
+                    <input id="ingreso-anio" name="anio" required type="number" min="2027" max="2100" inputmode="numeric" placeholder="2027" />
+                  </label>
+                </div>
+                <button class="request-submit" type="submit" disabled>Enviar solicitud</button>
+              </fieldset>
+              <p class="request-status" role="status"></p>
+            </form>
+          </div>
+        </article>
+        <article id="actividad" class="portal-card theme-green" aria-labelledby="actividad-titulo" hidden>
+          <header class="portal-card-header">
+            <p class="portal-kicker">Solicitud 02</p>
+            <h2 id="actividad-titulo">Inscripción a actividades</h2>
+            <p>Elige la actividad, el ciclo y el turno de tu preferencia. El turno está sujeto a disponibilidad.</p>
+          </header>
+          <div class="portal-card-body">
+            <form class="request-form" data-request="actividad" method="post">
+              <fieldset>
+                <legend>Datos de la solicitud</legend>
+                <div class="request-fields">
+                  <label for="actividad-actividad">Actividad
+                    <select id="actividad-actividad" name="actividad" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="arte">Arte plástico y pintura</option>
+                      <option value="fotografia">Fotografía y edición digital</option>
+                      <option value="cine">Cine y apreciación cinematográfica</option>
+                      <option value="musica">Música y expresión artística</option>
+                      <option value="futbol">Fútbol</option>
+                      <option value="voleibol">Voleibol</option>
+                      <option value="basquetbol">Básquetbol</option>
+                      <option value="box">Box</option>
+                      <option value="drones">Drones</option>
+                    </select>
+                  </label>
+                  <label for="actividad-periodo">Periodo del ciclo
+                    <select id="actividad-periodo" name="periodo" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="feb-jun">Febrero–junio</option>
+                      <option value="ago-dic">Agosto–diciembre</option>
+                    </select>
+                  </label>
+                  <label for="actividad-anio">Año del ciclo
+                    <input id="actividad-anio" name="anio" required type="number" min="2027" max="2100" inputmode="numeric" placeholder="2027" />
+                  </label>
+                  <label for="actividad-turno">Turno de preferencia
+                    <select id="actividad-turno" name="turno" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="matutino">Matutino</option>
+                      <option value="vespertino">Vespertino</option>
+                      <option value="indistinto">Indistinto</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="request-submit" type="submit" disabled>Enviar solicitud</button>
+              </fieldset>
+              <p class="request-status" role="status"></p>
+            </form>
+          </div>
+        </article>
+        <article id="recuperacion" class="portal-card theme-purple" aria-labelledby="recuperacion-titulo" hidden>
+          <header class="portal-card-header">
+            <p class="portal-kicker">Solicitud 03</p>
+            <h2 id="recuperacion-titulo">Recuperación de una materia</h2>
+            <p>Indica el semestre en que cursaste la materia. El 9.º semestre corresponde a residencias profesionales.</p>
+          </header>
+          <div class="portal-card-body">
+            <form class="request-form" data-request="recuperacion" method="post">
+              <fieldset>
+                <legend>Datos de la solicitud</legend>
+                <div class="request-fields">
+                  <label for="recuperacion-carrera">Carrera
+                    <select id="recuperacion-carrera" name="carrera" required data-career>
+                      <option value="">Selecciona una carrera</option>
+                      <option value="ISC">Sistemas Computacionales</option>
+                      <option value="IMCT">Mecatrónica</option>
+                      <option value="IGE">Gestión Empresarial</option>
+                      <option value="IIN">Ingeniería Industrial</option>
+                    </select>
+                  </label>
+                  <label for="recuperacion-materia">Nombre de la materia
+                    <input id="recuperacion-materia" name="materia" required type="text" maxlength="120" />
+                  </label>
+                  <label for="recuperacion-grupo">Grupo en que cursaste la materia
+                    <input id="recuperacion-grupo" name="grupo" required type="text" maxlength="30" />
+                  </label>
+                  <label for="recuperacion-semestre">Semestre de la materia
+                    <select id="recuperacion-semestre" name="semestre" required>
+                      <option value="">Selecciona un semestre</option>
+                      <option value="1">1.º semestre</option>
+                      <option value="2">2.º semestre</option>
+                      <option value="3">3.º semestre</option>
+                      <option value="4">4.º semestre</option>
+                      <option value="5">5.º semestre</option>
+                      <option value="6">6.º semestre</option>
+                      <option value="7">7.º semestre</option>
+                      <option value="8">8.º semestre</option>
+                    </select>
+                  </label>
+                  <label for="recuperacion-periodo">Periodo del ciclo
+                    <select id="recuperacion-periodo" name="periodo" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="feb-jun">Febrero–junio</option>
+                      <option value="ago-dic">Agosto–diciembre</option>
+                    </select>
+                  </label>
+                  <label for="recuperacion-anio">Año del ciclo
+                    <input id="recuperacion-anio" name="anio" required type="number" min="2027" max="2100" inputmode="numeric" placeholder="2027" />
+                  </label>
+                  <label class="request-wide" for="recuperacion-motivo">Motivo de la solicitud
+                    <textarea id="recuperacion-motivo" name="motivo" rows="3" maxlength="500" required></textarea>
+                  </label>
+                </div>
+                <button class="request-submit" type="submit" disabled>Enviar solicitud</button>
+              </fieldset>
+              <p class="request-status" role="status"></p>
+            </form>
+          </div>
+        </article>
+        <article id="ingles" class="portal-card theme-map" aria-labelledby="ingles-titulo" hidden>
+          <header class="portal-card-header">
+            <p class="portal-kicker">Solicitud 04</p>
+            <h2 id="ingles-titulo">Inscripción a Inglés</h2>
+            <p>Indica tu nivel actual, la modalidad de tu preferencia y el ciclo.</p>
+          </header>
+          <div class="portal-card-body">
+            <form class="request-form" data-request="ingles" method="post">
+              <fieldset>
+                <legend>Datos de la solicitud</legend>
+                <div class="request-fields">
+                  <label for="ingles-nivel">Nivel actual
+                    <select id="ingles-nivel" name="nivel" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="inicial">Inicial o sin conocimientos previos</option>
+                      <option value="basico">Básico (A1–A2)</option>
+                      <option value="intermedio">Intermedio (B1)</option>
+                      <option value="diagnostico">Necesito una evaluación de nivel</option>
+                    </select>
+                  </label>
+                  <label for="ingles-periodo">Periodo del ciclo
+                    <select id="ingles-periodo" name="periodo" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="feb-jun">Febrero–junio</option>
+                      <option value="ago-dic">Agosto–diciembre</option>
+                    </select>
+                  </label>
+                  <label for="ingles-anio">Año del ciclo
+                    <input id="ingles-anio" name="anio" required type="number" min="2027" max="2100" inputmode="numeric" placeholder="2027" />
+                  </label>
+                  <label for="ingles-modalidad">Modalidad de preferencia
+                    <select id="ingles-modalidad" name="modalidad" required>
+                      <option value="">Selecciona una opción</option>
+                      <option value="presencial">Presencial</option>
+                      <option value="en-linea">En línea</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="request-submit" type="submit" disabled>Enviar solicitud</button>
+              </fieldset>
+              <p class="request-status" role="status"></p>
+            </form>
+          </div>
+        </article>
+        <article id="inscripciones" class="portal-card theme-blue" aria-labelledby="inscripciones-titulo">
+          <header class="portal-card-header">
+            <p class="portal-kicker">Inscripciones</p>
+            <h2 id="inscripciones-titulo">Convocatoria de nuevo ingreso</h2>
+            <p>Enero–junio 2027 · <a class="portal-header-link" href="https://www.iztapalapa.tecnm.mx/docs/aspirantes/convocatoria.pdf">Ver convocatoria oficial ↗</a></p>
+          </header>
+          <div class="portal-card-body info-details">
+            <section><h3>Registro de aspirantes</h3><p>La convocatoria indica el 15 de enero de 2027 como fecha límite de registro.</p><a class="portal-action" href="https://www.iztapalapa.tecnm.mx/aspirantes/solicitud_ficha/solicitud_ficha.php">Ir al registro oficial ↗</a></section>
+            <section><h3>Curso y examen</h3><p>El curso propedéutico se programa del 11 al 22 de enero. El examen diagnóstico se señala para el 20 de enero.</p></section>
+            <section><h3>Inscripción y documentos</h3><p>La inscripción se programa del 19 al 22 de enero. Durante el curso se informa cuándo y cómo entregar la documentación.</p></section>
+          </div>
+        </article>
+        <p class="portal-next">Confirma las convocatorias y los requisitos con <a href="contacto.html">Servicios Escolares</a>.</p>
+      </div>
+    </main>
+
+    <footer class="footer">© 2026 Instituto Tecnológico de Iztapalapa · ITIZ+ · Todos los derechos reservados</footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="tramites.js"></script>
+</body>
+</html>

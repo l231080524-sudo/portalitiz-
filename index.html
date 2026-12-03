@@ -1,83 +1,222 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d52">
-  <meta name="description" content="Comunidad estudiantil ITIZ+: carreras, actividades, idiomas e información para tu vida en el campus.">
-  <title>ITIZ+ | Comunidad estudiantil</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app-shell.js" defer></script>
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Tecnológico de Iztapalapa · Portal ITIZ+</title>
+  <meta name="description" content="Conoce las ingenierías del Instituto Tecnológico de Iztapalapa, consulta cómo ingresar y explora el mapa del campus." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <nav class="navbar page-width" aria-label="Navegación principal">
-      <a class="brand" href="index.html" aria-label="ITIZ+ inicio"><span class="brand-mark">IT</span><span><strong>ITIZ<span class="brand-plus">+</span></strong><small>INSTITUTO TECNOLÓGICO DE IZTAPALAPA</small></span></a>
-   <div class="nav-links">
-        <a class="is-current" href="index.html">Inicio</a>
-        <a href="carreras.html">Oferta educativa</a> <!-- Modificado para que abra la pestaña -->
-        <a href="#actividades">Actividades</a>
-        <a href="mapa.html">Mapa del campus</a>
+  <div id="app">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="index.html" aria-label="ITIZ+ · Inicio">
+          <div class="brand-mark">IT</div>
+          <div>
+            <div class="brand-name">ITIZ<span>+</span></div>
+            <div class="brand-subtitle">INST. TEC. IZTAPALAPA</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="index.html" aria-current="page">Inicio</a>
+          <a href="mapa.html">Mapa</a><a href="horarios.html">Horarios</a>
+          <a href="carreras.html">Carreras</a>
+          <a href="tramites.html">Trámites</a>
+          <a href="actividades.html">Actividades</a>
+          <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="login-wrap">
+          <a class="login-button" href="login.html" data-account-link>
+            <span class="user-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="login-label">Iniciar sesión</span>
+          </a>
+        </div>
       </div>
-      <div class="nav-actions">
-        <button class="icon-button theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema"><i data-lucide="moon"></i></button>
-        <a class="account-link" href="login.html"><span class="avatar" data-avatar>IT</span><span data-account-label>Iniciar sesión</span></a>
-        <button class="icon-button menu-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false"><i data-lucide="menu"></i></button>
+    </header>
+
+    <main class="portal-page">
+      <header class="portal-hero home-hero">
+        <div class="portal-container home-hero-layout">
+          <div>
+            <p class="portal-kicker">Tecnológico Nacional de México · Campus Iztapalapa</p>
+            <h1>Instituto Tecnológico <em>de Iztapalapa</em></h1>
+            <p class="portal-intro">Encuentra la ingeniería que quieres estudiar, prepara tu ingreso y conoce el campus. Si ya eres estudiante, aquí puedes consultar actividades y solicitar trámites escolares.</p>
+            <div class="home-actions">
+              <a class="home-button" href="carreras.html">Explorar ingenierías <span aria-hidden="true">→</span></a>
+              <a class="home-button home-button-outline" href="#nuevo-ingreso">Cómo ingresar</a>
+            </div>
+          </div>
+          <a class="campus-preview" href="mapa.html">
+            <img src="mapa.png" alt="" fetchpriority="high" />
+            <span class="campus-preview-label">
+              <span><strong>Explora el campus</strong><small>Av. Telecomunicaciones · Iztapalapa, CDMX</small></span>
+              <span aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+      </header>
+      <section class="portal-container portal-content home-section" aria-labelledby="por-que">
+        <p class="portal-kicker">Formación tecnológica</p>
+        <h2 id="por-que">¿Por qué estudiar en el Tec de Iztapalapa?</h2>
+        <p class="home-lead">Compara cuatro ingenierías y elige según el tipo de problemas que te gustaría resolver. En el campus puedes orientar tu formación hacia el software, la automatización, los procesos industriales o la gestión de empresas.</p>
+        <div class="home-feature-grid">
+          <article><span class="home-feature-index" aria-hidden="true">01</span><h3>Elige tu campo</h3><p>Explora los planes de estudio y perfiles de egreso para encontrar una ingeniería afín a tus intereses.</p></article>
+          <article><span class="home-feature-index" aria-hidden="true">02</span><h3>Aplica lo que aprendes</h3><p>Las residencias profesionales te permiten aplicar lo aprendido en un proyecto durante tu formación.</p></article>
+          <article><span class="home-feature-index" aria-hidden="true">03</span><h3>Conoce la comunidad</h3><p>Complementa tu formación con actividades culturales, deportivas y de idiomas.</p></article>
+        </div>
+        <a class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php">Consultar planes y perfiles del instituto ↗</a>
+      </section>
+      <section class="portal-container portal-content" aria-labelledby="explora">
+        <p class="portal-kicker home-eyebrow">Explora el portal</p>
+        <h2 id="explora">Información estudiantil</h2>
+        <div class="info-carousel">
+          <button class="carousel-arrow" type="button" id="carouselPrev" aria-controls="carouselTrack" aria-label="Tarjetas anteriores" hidden>‹</button>
+          <div id="carouselTrack" class="carousel-track">
+            <a class="portal-shortcut theme-blue" href="tramites.html#inscripciones">
+              <span class="carousel-tag">Inscripciones</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">01</span>
+                <div>
+                  <h3>Convocatoria de ingreso</h3>
+                  <span class="carousel-subtitle">Nuevo ingreso · Enero–junio 2027</span>
+                </div>
+              </div>
+              <p>Revisa las etapas de admisión y consulta las fechas publicadas por el instituto.</p>
+              <span class="portal-arrow">Ver fechas <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-blue" href="carreras.html#sistemas">
+              <span class="carousel-tag">Ingeniería</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">ISC</span>
+                <div>
+                  <h3>Ing. en Sistemas</h3>
+                  <span class="carousel-subtitle">Computacionales</span>
+                </div>
+              </div>
+              <p>Conoce la formación en software, redes y bases de datos.</p>
+              <span class="portal-arrow">Conocer carrera <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-green" href="carreras.html#mecatronica">
+              <span class="carousel-tag">Ingeniería</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">IME</span>
+                <div>
+                  <h3>Mecatrónica</h3>
+                  <span class="carousel-subtitle">Automatización y robótica</span>
+                </div>
+              </div>
+              <p>Explora cómo se integran la mecánica, la electrónica y la informática.</p>
+              <span class="portal-arrow">Conocer carrera <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-purple" href="carreras.html#gestion">
+              <span class="carousel-tag">Ingeniería</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">IGE</span>
+                <div>
+                  <h3>Gestión Empresarial</h3>
+                  <span class="carousel-subtitle">Administración y finanzas</span>
+                </div>
+              </div>
+              <p>Descubre las áreas de formación y el campo laboral.</p>
+              <span class="portal-arrow">Conocer carrera <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-map" href="carreras.html#industrial">
+              <span class="carousel-tag">Ingeniería</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">IIN</span>
+                <div>
+                  <h3>Ingeniería Industrial</h3>
+                  <span class="carousel-subtitle">Producción, logística y calidad</span>
+                </div>
+              </div>
+              <p>Conoce cómo diseñar y mejorar procesos de producción y servicios.</p>
+              <span class="portal-arrow">Conocer carrera <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-amber" href="actividades.html#creditos">
+              <span class="carousel-tag">Créditos</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">CR</span>
+                <div>
+                  <h3>Cursos para créditos</h3>
+                  <span class="carousel-subtitle">Culturales y deportivos</span>
+                </div>
+              </div>
+              <p>Explora actividades complementarias para tu formación.</p>
+              <span class="portal-arrow">Ver opciones <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-map" href="actividades.html#ingles">
+              <span class="carousel-tag">Idiomas</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">EN</span>
+                <div>
+                  <h3>Curso de Inglés</h3>
+                  <span class="carousel-subtitle">ITIZ+ Language Center</span>
+                </div>
+              </div>
+              <p>Consulta los niveles y las modalidades disponibles.</p>
+              <span class="portal-arrow">Ver curso <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portal-shortcut theme-green" href="actividades.html#deportes">
+              <span class="carousel-tag">Actividades</span>
+              <div class="carousel-card-heading">
+                <span class="portal-icon" aria-hidden="true">AE</span>
+                <div>
+                  <h3>Cursos y actividades extra</h3>
+                  <span class="carousel-subtitle">Deporte, tecnología y cultura</span>
+                </div>
+              </div>
+              <p>Conoce las disciplinas y cómo inscribirte.</p>
+              <span class="portal-arrow">Ver actividades <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+          <button class="carousel-arrow" type="button" id="carouselNext" aria-controls="carouselTrack" aria-label="Tarjetas siguientes" hidden>›</button>
+        </div>
+        <div id="carouselDots" class="carousel-dots" role="group" aria-label="Páginas del carrusel" hidden></div>
+      </section>
+      <section id="nuevo-ingreso" class="home-admission" aria-labelledby="ingreso-home">
+        <div class="portal-container home-admission-layout">
+          <div>
+            <p class="portal-kicker">Guía para aspirantes</p>
+            <h2 id="ingreso-home">Prepara tu ingreso</h2>
+            <p>Si estás por terminar el bachillerato o ya egresaste, consulta la convocatoria de nuevo ingreso del instituto para conocer las etapas y los requisitos de tu ciclo.</p>
+            <a class="home-button" href="https://www.iztapalapa.tecnm.mx/docs/aspirantes/convocatoria.pdf">Consultar convocatoria oficial <span aria-hidden="true">↗</span></a>
+          </div>
+          <ol class="home-steps">
+            <li><strong>Compara las ingenierías</strong><span>Revisa qué se estudia y dónde podrías aplicar lo aprendido.</span></li>
+            <li><strong>Consulta las fechas y los requisitos</strong><span>Confirma las etapas de registro, curso propedéutico e inscripción.</span></li>
+            <li><strong>Regístrate como aspirante</strong><span>Completa el proceso en el <a href="https://www.iztapalapa.tecnm.mx/aspirantes/solicitud_ficha/solicitud_ficha.php">sistema oficial de aspirantes</a>.</span></li>
+          </ol>
+        </div>
+      </section>
+      <section class="portal-container portal-content home-guide" aria-labelledby="accesos">
+        <h2 id="accesos">Accesos rápidos</h2>
+        <nav class="portal-guide" aria-label="Accesos rápidos">
+          <a href="mapa.html"><span class="portal-kicker">Campus</span><strong>Encuentra tu salón</strong><span>Busca edificios y traza una ruta en el plano.</span></a>
+          <a href="tramites.html"><span class="portal-kicker">Servicios Escolares</span><strong>Inicia un trámite</strong><span>Consulta opciones de ingreso, actividades, recuperación e inglés.</span></a>
+          <a href="login.html"><span class="portal-kicker">Cuenta estudiantil</span><strong>Accede a tu cuenta</strong><span>Entra con tu correo o número de control.</span></a>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="footer home-footer">
+      <div class="portal-container home-footer-layout">
+        <div><strong>Instituto Tecnológico de Iztapalapa</strong><p>Av. Telecomunicaciones s/n, Col. Chinampac de Juárez, C.P. 09208, Iztapalapa, Ciudad de México.</p></div>
+        <div><a href="contacto.html">Contacto y ubicación</a><a href="https://www.iztapalapa.tecnm.mx/">Sitio oficial del instituto ↗</a></div>
       </div>
-    </nav>
-  <div class="mobile-nav page-width" hidden>
-      <a href="index.html">Inicio</a><a href="carreras.html">Oferta educativa</a><a href="#actividades">Actividades</a><a href="mapa.html">Mapa del campus</a>
-    </div>
-  </header>
+    </footer>
+  </div>
 
-  <main>
-    <section class="hero page-width">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> TU CAMPUS, MÁS CERCA</span>
-        <h1>Todo lo que necesitas para avanzar <span>está aquí.</span></h1>
-        <p>Explora tu comunidad, encuentra tu próximo reto y aprovecha cada espacio del Instituto Tecnológico de Iztapalapa.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#oferta">Explorar oferta <i data-lucide="arrow-right"></i></a><a class="button button-glass" href="mapa.html"><i data-lucide="map"></i> Explorar campus</a></div>
-        <div class="hero-proof"><div class="avatar-stack"><span>IT</span><span>+</span><span>IZ</span></div><span>Una comunidad que transforma su futuro</span></div>
-      </div>
-      <div class="hero-art" aria-label="Ilustración de estudiantes en el campus">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-stat"><i data-lucide="sparkles"></i><span><strong>Tu siguiente paso</strong><small>empieza hoy</small></span></div>
-        <div class="hero-monogram">ITIZ<span>+</span></div>
-        <div class="hero-bottom-card"><span class="hero-icon"><i data-lucide="graduation-cap"></i></span><span><strong>Aprende. Crea. Trasciende.</strong><small>Instituto Tecnológico de Iztapalapa</small></span></div>
-      </div>
-    </section>
-
-    <section class="quick-links page-width" aria-label="Accesos rápidos">
-      <a class="quick-link glass-card" href="#oferta"><span class="quick-icon icon-blue"><i data-lucide="book-open"></i></span><span><strong>Oferta educativa</strong><small>Encuentra tu camino</small></span><i class="quick-arrow" data-lucide="arrow-up-right"></i></a>
-      <a class="quick-link glass-card" href="#actividades"><span class="quick-icon icon-green"><i data-lucide="trophy"></i></span><span><strong>Créditos complementarios</strong><small>Aprende fuera del aula</small></span><i class="quick-arrow" data-lucide="arrow-up-right"></i></a>
-      <a class="quick-link glass-card" href="mapa.html"><span class="quick-icon icon-orange"><i data-lucide="map-pin"></i></span><span><strong>Mapa del campus</strong><small>Ubícate y llega fácil</small></span><i class="quick-arrow" data-lucide="arrow-up-right"></i></a>
-    </section>
-
-
-
-    <section class="language-banner page-width">
-      <div class="language-symbol"><i data-lucide="languages"></i></div><div class="language-copy"><span class="eyebrow">AMPLÍA TUS HORIZONTES</span><h2>Un nuevo idioma. Un mundo de posibilidades.</h2><p>Consulta cursos de inglés y opciones para avanzar a tu ritmo.</p></div><a class="button button-light" href="#actividades">Conocer idiomas <i data-lucide="arrow-right"></i></a>
-    </section>
-
-    <section class="content-section page-width" id="actividades">
-      <div class="section-heading"><div><span class="eyebrow eyebrow-dark">MÁS ALLÁ DEL AULA</span><h2>Haz espacio para lo que te inspira</h2><p>Actividades para descubrir talentos, sumar créditos y conectar con tu comunidad.</p></div></div>
-      <div class="activity-grid">
-        <article class="activity-card glass-card"><span class="activity-icon activity-art"><i data-lucide="palette"></i></span><div><span class="activity-kicker">EXPRESIÓN Y CREATIVIDAD</span><h3>Actividades culturales</h3><p>Arte, fotografía, música y experiencias para explorar nuevas formas de expresarte.</p><a href="login.html" class="text-link">Consultar opciones <i data-lucide="arrow-right"></i></a></div></article>
-        <article class="activity-card glass-card"><span class="activity-icon activity-sport"><i data-lucide="volleyball"></i></span><div><span class="activity-kicker">ENERGÍA Y EQUIPO</span><h3>Actividades deportivas</h3><p>Encuentra tu equipo, mantente en movimiento y suma experiencias a tu trayectoria.</p><a href="login.html" class="text-link">Consultar opciones <i data-lucide="arrow-right"></i></a></div></article>
-        <article class="activity-card glass-card"><span class="activity-icon activity-enroll"><i data-lucide="clipboard-check"></i></span><div><span class="activity-kicker">DA EL SIGUIENTE PASO</span><h3>Inscripciones y trámites</h3><p>Prepara tus documentos y revisa la información de Servicios Escolares.</p><a href="mapa.html?destino=servicios" class="text-link">Cómo llegar <i data-lucide="arrow-right"></i></a></div></article>
-      </div>
-      <div class="notice-card"><span class="notice-icon"><i data-lucide="info"></i></span><p><strong>Información de inscripciones:</strong> las fechas y requisitos pueden cambiar por periodo. Confirma los detalles vigentes directamente con Servicios Escolares.</p><a href="mapa.html?destino=servicios" aria-label="Ubicación de Servicios Escolares"><i data-lucide="arrow-up-right"></i></a></div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="page-width footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark">IT</span><span><strong>ITIZ<span class="brand-plus">+</span></strong><small>COMUNIDAD ESTUDIANTIL</small></span></a><p>Instituto Tecnológico de Iztapalapa · Ciudad de México</p><a href="mapa.html">Conoce tu campus <i data-lucide="arrow-up-right"></i></a></div></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="carousel.js"></script>
 </body>
 </html>
-
