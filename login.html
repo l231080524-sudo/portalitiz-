@@ -159,9 +159,24 @@
             <div id="registerMessage" class="auth-message" aria-live="polite"></div>
           </form>
 
-          <p class="register-note">
-            La cuenta se crea mediante Supabase Auth y, con la confirmación de correo desactivada en el proyecto, podrás entrar inmediatamente.
-          </p>
+          <p class="register-note">Si recibes un enlace de confirmación, ábrelo antes de iniciar sesión.</p>
+        </section>
+
+        <section id="resetPanel" class="auth-panel" aria-labelledby="authTitle" hidden>
+          <form id="resetForm" novalidate>
+            <div class="field-group">
+              <label for="resetPassword">Nueva contraseña</label>
+              <input id="resetPassword" type="password" autocomplete="new-password" minlength="6" required />
+              <small id="resetPasswordError" class="field-error"></small>
+            </div>
+            <div class="field-group">
+              <label for="resetPasswordConfirm">Repite la nueva contraseña</label>
+              <input id="resetPasswordConfirm" type="password" autocomplete="new-password" minlength="6" required />
+              <small id="resetPasswordConfirmError" class="field-error"></small>
+            </div>
+            <button id="resetSubmit" class="submit-button" type="submit">Guardar contraseña</button>
+            <div id="resetMessage" class="auth-message" aria-live="polite"></div>
+          </form>
         </section>
 
         <button id="logoutButton" class="secondary-action hidden" type="button">Cerrar sesión actual</button>

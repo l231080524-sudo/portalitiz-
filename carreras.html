@@ -46,7 +46,8 @@
         <div class="portal-container">
           <p class="portal-kicker">Portal estudiantil ITIZ+</p>
           <h1>Carreras</h1>
-          <p class="portal-intro">Consulta las áreas de formación y las salidas profesionales de cada programa.</p>
+          <p class="portal-intro">Compara las ingenierías y consulta las materias, créditos y temarios de cada semestre.</p>
+          <a class="portal-header-link" href="#materias">Explorar materias ↓</a>
         </div>
       </header>
       <div class="portal-container portal-content">
@@ -57,6 +58,43 @@
           <a href="#industrial"><span class="portal-kicker">Producción y calidad</span><strong>Ingeniería Industrial</strong><span>Manufactura, logística y mejora de procesos.</span></a>
         </nav>
         <p class="portal-notice">Información orientativa. Consulta los <a class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php">planes de estudio y perfiles oficiales</a>.</p>
+        <section id="materias" class="academic-catalog" aria-labelledby="materias-title">
+          <div class="academic-catalog-header">
+            <h2 id="materias-title">Materias por semestre</h2>
+            <p id="curriculumPlan"></p>
+            <a id="curriculumSource" class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php">Ver retícula oficial ↗</a>
+          </div>
+          <form class="academic-filters" id="curriculumFilters" role="search" aria-label="Buscar materias">
+            <label>Carrera
+              <select id="curriculumCareer">
+                <option value="sistemas">Sistemas Computacionales</option>
+                <option value="gestion">Gestión Empresarial</option>
+                <option value="mecatronica">Mecatrónica</option>
+                <option value="industrial">Ingeniería Industrial</option>
+              </select>
+            </label>
+            <label>Semestre
+              <select id="curriculumSemester">
+                <option value="all">Todos</option>
+                <option value="1" selected>1.º semestre</option>
+                <option value="2">2.º semestre</option>
+                <option value="3">3.º semestre</option>
+                <option value="4">4.º semestre</option>
+                <option value="5">5.º semestre</option>
+                <option value="6">6.º semestre</option>
+                <option value="7">7.º semestre</option>
+                <option value="8">8.º semestre</option>
+                <option value="9">9.º · Residencia profesional</option>
+              </select>
+            </label>
+            <label>Materia o clave
+              <input id="curriculumQuery" type="search" placeholder="Ej. Cálculo o ACF-0901" />
+            </label>
+          </form>
+          <p id="curriculumResults" class="academic-results" role="status"></p>
+          <div id="curriculumCourses"></div>
+          <noscript><p>Activa JavaScript para filtrar las materias o abre el enlace a la oferta educativa oficial.</p></noscript>
+        </section>
         <article id="sistemas" class="portal-card theme-blue" aria-labelledby="sistemas-titulo">
           <header class="portal-card-header">
             <p class="portal-kicker">Ingeniería</p>
@@ -190,5 +228,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-client.js"></script>
   <script defer src="session.js"></script>
+  <script defer src="reticulas-data.js"></script>
+  <script defer src="reticulas.js"></script>
 </body>
 </html>

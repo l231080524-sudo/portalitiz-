@@ -13,6 +13,11 @@ const registerMessage = $('registerMessage');
 const logoutButton = $('logoutButton');
 const recoverButton = $('recoverButton');
 const registerCareer = $('registerCareer');
+const authTabs = loginTab.closest('[role="tablist"]');
+const resetPanel = $('resetPanel');
+const resetForm = $('resetForm');
+let recoveringPassword = false;
+let careerLoadError = '';
 
 function setMessage(element, message = '', type = '') {
   element.textContent = message;
@@ -71,7 +76,7 @@ function switchTab(mode) {
     : 'Registra tus datos para crear tu cuenta de acceso.';
 
   setMessage(loginMessage);
-  setMessage(registerMessage);
+  setMessage(registerMessage, careerLoadError, careerLoadError ? 'error' : '');
 }
 
 function currentAuthPageUrl() {
@@ -125,12 +130,15 @@ async function loadCareers() {
 
   if (error) {
     registerCareer.innerHTML = '<option value="">No se pudieron cargar</option>';
-    setMessage(registerMessage, `No se pudieron cargar las carreras: ${translateSupabaseError(error)}`, 'error');
+    careerLoadError = 'No pudimos cargar el catálogo de carreras. Recarga la página para volver a intentar.';
+    setMessage(registerMessage, careerLoadError, 'error');
     return;
   }
 
   if (!data?.length) {
     registerCareer.innerHTML = '<option value="">No hay carreras disponibles</option>';
+    careerLoadError = 'Todavía no hay carreras disponibles para el registro.';
+    setMessage(registerMessage, careerLoadError, 'error');
     return;
   }
 
@@ -141,6 +149,7 @@ async function loadCareers() {
     option.textContent = career.clave ? `${career.clave} — ${career.nombre}` : career.nombre;
     registerCareer.appendChild(option);
   });
+  $('registerSubmit').disabled = false;
 }
 
 async function emailFromMatricula(matricula) {
@@ -211,7 +220,7 @@ async function handleLogin(event) {
 
 async function handleRegister(event) {
   event.preventDefault();
-  if (!supabaseClient) return;
+  if (!supabaseClient || $('registerSubmit').disabled) return;
   clearErrors(registerForm);
   setMessage(registerMessage);
 
@@ -298,8 +307,8 @@ async function handleRegister(event) {
     } else {
       setMessage(
         registerMessage,
-        'La cuenta se creó, pero Supabase todavía tiene activada la confirmación de correo. Desactiva Confirm email en Authentication > Sign In / Providers > Email.',
-        'error'
+        'Revisa tu correo y abre el enlace de confirmación antes de iniciar sesión.',
+        'success'
       );
     }
   } catch (error) {
@@ -358,9 +367,57 @@ async function handleLogout() {
   setMessage(loginMessage, 'Sesión cerrada correctamente.', 'success');
 }
 
+function showPasswordReset() {
+  recoveringPassword = true;
+  authTabs.classList.add('hidden');
+  loginPanel.hidden = true;
+  registerPanel.hidden = true;
+  resetPanel.hidden = false;
+  resetPanel.classList.add('active');
+  logoutButton.classList.add('hidden');
+  authTitle.textContent = 'Restablece tu contraseña';
+  authSubtitle.textContent = 'Elige una contraseña nueva para tu cuenta.';
+  $('resetPassword').focus();
+}
+
+async function handlePasswordReset(event) {
+  event.preventDefault();
+  if (!recoveringPassword) return;
+  const message = $('resetMessage');
+  const password = $('resetPassword').value;
+  clearErrors(resetForm);
+  setMessage(message);
+  if (password.length < 6) {
+    fieldError('resetPassword', 'resetPasswordError', 'La contraseña debe tener al menos 6 caracteres.');
+    return;
+  }
+  if (password !== $('resetPasswordConfirm').value) {
+    fieldError('resetPasswordConfirm', 'resetPasswordConfirmError', 'Las contraseñas no coinciden.');
+    return;
+  }
+
+  const submit = $('resetSubmit');
+  setBusy(submit, true, 'Guardando…');
+  try {
+    const { error } = await supabaseClient.auth.updateUser({ password });
+    if (error) throw error;
+    recoveringPassword = false;
+    resetForm.reset();
+    resetPanel.hidden = true;
+    authTabs.classList.remove('hidden');
+    switchTab('login');
+    logoutButton.classList.remove('hidden');
+    setMessage(loginMessage, 'Tu contraseña se actualizó correctamente.', 'success');
+  } catch (error) {
+    setMessage(message, translateSupabaseError(error), 'error');
+  } finally {
+    setBusy(submit, false);
+  }
+}
+
 async function refreshSessionState() {
   const { data } = await supabaseClient.auth.getSession();
-  logoutButton.classList.toggle('hidden', !data?.session);
+  logoutButton.classList.toggle('hidden', recoveringPassword || !data?.session);
 }
 
 function bindPasswordToggles() {
@@ -385,12 +442,14 @@ async function init() {
   bindPasswordToggles();
   loginForm.addEventListener('submit', handleLogin);
   registerForm.addEventListener('submit', handleRegister);
+  resetForm.addEventListener('submit', handlePasswordReset);
 
   if (!supabaseClient) {
     $('loginSubmit').disabled = true;
     $('registerSubmit').disabled = true;
     recoverButton.disabled = true;
     const message = 'No se pudo cargar el servicio de acceso. Revisa tu conexión y recarga la página.';
+    careerLoadError = message;
     setMessage(loginMessage, message, 'error');
     setMessage(registerMessage, message, 'error');
     return;
@@ -399,12 +458,19 @@ async function init() {
   recoverButton.addEventListener('click', handleRecovery);
   logoutButton.addEventListener('click', handleLogout);
 
-  await loadCareers();
-  await refreshSessionState();
-
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    logoutButton.classList.toggle('hidden', !session);
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY' && session) showPasswordReset();
+    logoutButton.classList.toggle('hidden', recoveringPassword || !session);
   });
+  $('registerSubmit').disabled = true;
+  try {
+    await loadCareers();
+  } catch {
+    registerCareer.innerHTML = '<option value="">No se pudieron cargar</option>';
+    careerLoadError = 'No pudimos cargar el catálogo de carreras. Recarga la página para volver a intentar.';
+    setMessage(registerMessage, careerLoadError, 'error');
+  }
+  await refreshSessionState();
 }
 
 document.addEventListener('DOMContentLoaded', init);

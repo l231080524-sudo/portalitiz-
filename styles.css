@@ -471,8 +471,70 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .room-schedule-table-wrap::-webkit-scrollbar-thumb { background: #a6b9cc; border-radius: 8px; }
 .room-schedule-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .9rem; }
 .room-schedule-table th, .room-schedule-table td { padding: 11px 12px; text-align: left; }
-.room-schedule-table th { background: var(--primary); color: #fff; }
-.room-schedule-table td { border-top: 1px solid var(--border); }
+.room-schedule-table thead th { background: var(--primary); color: #fff; }
+.room-schedule-table td, .room-schedule-table tbody th { border-top: 1px solid var(--border); }
 .room-schedule-table tbody tr:nth-child(even) { background: #f7f9fc; }
 .room-schedule-table td:nth-child(2) { white-space: nowrap; }
 @media (max-width: 560px) { .room-schedule { padding: 14px; scroll-margin-top: 135px; } }
+
+.academic-catalog {
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #fff;
+  scroll-margin-top: 132px;
+}
+.academic-catalog h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 3vw, 1.95rem); }
+.academic-catalog-header p { margin: 0 0 8px; color: var(--muted-foreground); }
+.academic-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.2fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f5fa;
+}
+.academic-filters label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; }
+.academic-filters select, .academic-filters input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #afc0d3;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 400;
+}
+.academic-results { margin: 16px 0 0; color: var(--muted-foreground); font-size: .9rem; }
+.academic-term { margin: 18px 0 10px; }
+.academic-courses {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.academic-course {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbfcff;
+  overflow-wrap: anywhere;
+}
+.academic-course span { color: var(--muted-foreground); font-size: .86rem; }
+.academic-course a { align-self: flex-start; margin-top: auto; padding-top: 4px; }
+@media (max-width: 780px) {
+  .academic-filters, .academic-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .academic-filters label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 490px) {
+  .academic-filters, .academic-courses { grid-template-columns: minmax(0, 1fr); }
+}
