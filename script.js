@@ -16,7 +16,7 @@ const mapNodes = [
   { id:'area2', label:'Frontón', x:33, y:78, type:'sport', icon:'🎾' },
   { id:'area3', label:'Auditorio', x:47, y:78, type:'service', icon:'🎭' },
   { id:'utilityK', label:'Piscina', x:35, y:90, type:'sport', icon:'🏊' },
-  { id:'F1', label:'Salones 23–30', x:62, y:70, type:'classroom', icon:'🏫' },
+  { id:'F1', label:'Salones 23–30', classrooms:Array.from({length:8},(_,i)=>String(i+23)), x:62, y:70, type:'classroom', icon:'🏫' },
   { id:'parking', label:'Estacionamiento', x:85, y:52, type:'access', icon:'🚗' }
 ];
 
@@ -36,6 +36,7 @@ const typeLabels = {
 
 const state = {
   searchQuery:'', selectedNode:null,
+  selectedRoom:'',
   mapZoom:1, mapPan:{x:0,y:0}, panStart:null, lastPinchDist:null, isDragging:false,
   routeStart:'', routeEnd:''
 };
@@ -66,6 +67,14 @@ function escapeHtml(value) {
 }
 
 function getNode(id) { return mapNodes.find((node) => node.id === id); }
+
+function selectMapNode(id) {
+  state.selectedNode = id;
+  state.selectedRoom = '';
+  roomSchedule.hide();
+  renderMapPins();
+  renderInfoPanel();
+}
 
 function getFilteredNodes() {
   const query = state.searchQuery.trim().toLowerCase();
@@ -117,9 +126,7 @@ function renderMapPins() {
     button.addEventListener('click', (event) => {
       event.stopPropagation();
       const id = button.dataset.nodeId;
-      state.selectedNode = state.selectedNode === id ? null : id;
-      renderMapPins();
-      renderInfoPanel();
+      selectMapNode(state.selectedNode === id ? null : id);
     });
   });
 }
@@ -137,7 +144,14 @@ function renderInfoPanel() {
         </div>
         <div class="info-selected-copy">
           <div class="info-selected-description">Selecciona esta ubicación como inicio o destino de tu ruta.</div>
-          ${selectedNode.classrooms ? `<div class="map-schedule-link"><label for="roomScheduleSelect">Consultar horario del salón</label><div><select id="roomScheduleSelect">${selectedNode.classrooms.map((room)=>`<option value="${escapeHtml(room)}">${room.startsWith('LAB')?'Laboratorio '+room:`Salón ${escapeHtml(room)}`}</option>`).join('')}</select><a id="roomScheduleLink" class="node-action-button primary" href="horarios.html?salon=${encodeURIComponent(selectedNode.classrooms[0])}">Ver horario</a></div></div>` : ''}
+          ${selectedNode.classrooms ? `
+            <div class="map-schedule-link">
+              <label for="roomScheduleSelect">Consultar horario del salón</label>
+              <div>
+                <select id="roomScheduleSelect"></select>
+                <button id="showRoomSchedule" class="node-action-button primary" type="button" aria-controls="horario-salon">Ver horario</button>
+              </div>
+            </div>` : ''}
           <div class="node-actions">
             <button id="useAsStart" class="node-action-button primary" type="button">Usar como origen</button>
             <button id="useAsEnd" class="node-action-button" type="button">Usar como destino</button>
@@ -152,19 +166,28 @@ function renderInfoPanel() {
       setRouteMessage(`${selectedNode.label} seleccionado como origen.`,'success');
       maybeDrawRoute();
     });
-    const roomScheduleSelect=$('#roomScheduleSelect');
-    if(roomScheduleSelect) roomScheduleSelect.addEventListener('change',()=>{$('#roomScheduleLink').href=`horarios.html?salon=${encodeURIComponent(roomScheduleSelect.value)}`;});
+    if (selectedNode.classrooms) {
+      const roomSelect = $('#roomScheduleSelect');
+      for (const room of selectedNode.classrooms) {
+        roomSelect.add(new Option(roomSchedule.label(room), room));
+      }
+      if (selectedNode.classrooms.includes(state.selectedRoom)) roomSelect.value = state.selectedRoom;
+      roomSelect.addEventListener('change', () => {
+        state.selectedRoom = roomSelect.value;
+        roomSchedule.hide();
+      });
+      $('#showRoomSchedule').addEventListener('click', () => {
+        state.selectedRoom = roomSelect.value;
+        roomSchedule.show(state.selectedRoom);
+      });
+    }
     $('#useAsEnd').addEventListener('click', () => {
       state.routeEnd = selectedNode.id;
       routeEnd.value = selectedNode.id;
       setRouteMessage(`${selectedNode.label} seleccionado como destino.`,'success');
       maybeDrawRoute();
     });
-    $('#backFromNode').addEventListener('click', () => {
-      state.selectedNode = null;
-      renderMapPins();
-      renderInfoPanel();
-    });
+    $('#backFromNode').addEventListener('click', () => selectMapNode(null));
     return;
   }
 
@@ -177,9 +200,7 @@ function renderInfoPanel() {
 
   infoPanel.querySelectorAll('[data-node-id]').forEach((button) => {
     button.addEventListener('click', () => {
-      state.selectedNode = button.dataset.nodeId;
-      renderMapPins();
-      renderInfoPanel();
+      selectMapNode(button.dataset.nodeId);
     });
   });
 }
@@ -311,13 +332,18 @@ function onTouchMove(event) {
 function stopTouchPan() { state.lastPinchDist=null; state.panStart=null; applyMapTransform(true); }
 
 function init() {
-  const locationId = new URLSearchParams(window.location.search).get('ubicacion');
-  state.selectedNode = getNode(locationId)?.id ?? null;
+  const params = new URLSearchParams(window.location.search);
+  const requestedRoom = params.get('salon');
+  const linkedRoom = requestedRoom && /^(?:\d{1,2}|LAB[A-Z]+)$/.test(requestedRoom) ? requestedRoom : '';
+  const roomNode = mapNodes.find((node) => node.classrooms?.includes(linkedRoom));
+  state.selectedNode = roomNode?.id ?? getNode(params.get('ubicacion'))?.id ?? null;
+  state.selectedRoom = linkedRoom;
   renderLegend();
   populateRouteSelects();
   renderMapPins();
   renderInfoPanel();
   applyMapTransform(false);
+  if (linkedRoom) roomSchedule.show(linkedRoom);
 
   campusMap.addEventListener('error', () => {
     campusMap.classList.add('hidden');

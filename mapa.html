@@ -21,7 +21,6 @@
         <nav class="nav-links" aria-label="Navegación principal">
           <a href="index.html">Inicio</a>
           <a href="mapa.html" aria-current="page">Mapa</a>
-          <a href="horarios.html">Horarios</a>
           <a href="carreras.html">Carreras</a>
           <a href="tramites.html">Trámites</a>
           <a href="actividades.html">Actividades</a>
@@ -117,12 +116,31 @@
 
           <div id="infoPanel" class="info-panel"></div>
         </div>
+
+        <section id="horario-salon" class="room-schedule" aria-labelledby="roomScheduleTitle" hidden>
+          <h2 id="roomScheduleTitle" tabindex="-1"></h2>
+          <p id="roomScheduleMessage" role="status" hidden></p>
+          <div class="room-schedule-table-wrap" role="region" aria-labelledby="roomScheduleTitle" tabindex="0">
+            <table class="room-schedule-table">
+              <thead><tr>
+                <th scope="col">Día</th>
+                <th scope="col">Hora</th>
+                <th scope="col">Materia</th>
+                <th scope="col">Grupo</th>
+                <th scope="col">Docente</th>
+              </tr></thead>
+              <tbody id="roomScheduleRows"></tbody>
+            </table>
+          </div>
+        </section>
       </section>
     </main>
 
     <footer class="footer">© 2026 Instituto Tecnológico de Iztapalapa · ITIZ+ · Todos los derechos reservados</footer>
   </div>
 
+  <script defer src="horarios-data.js"></script>
+  <script defer src="horarios.js"></script>
   <script defer src="script.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-client.js"></script>
