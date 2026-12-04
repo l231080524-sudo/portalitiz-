@@ -22,7 +22,7 @@ Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés 
 
 ## Administración
 
-Abre `admin.html?demo=1` para probar el panel con `admin@admin.com` y `DemoITIZ2026`. Busca `alumno@ejemplo.invalid` para editar un perfil y usa los grupos de ejemplo para editar horarios. Los cambios se guardan en el navegador de la demo y no se envían a Supabase.
+Abre `admin.html?demo=1` para probar el panel con `admin@admin.com` y `12345678`. Busca `alumno@ejemplo.invalid` para editar un perfil y usa los grupos de ejemplo para editar horarios. Los cambios se guardan en el navegador de la demo y no se envían a Supabase.
 
 El registro estudiantil genera el correo `l<número de control>@iztapalapa.tecnm.mx`. La cuenta se activa al verificar el correo en Supabase.
 

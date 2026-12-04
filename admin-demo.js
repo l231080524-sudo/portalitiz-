@@ -28,7 +28,7 @@
     session: () => sessionStorage.getItem(sessionKey),
     signIn(email, password) {
       const address = email.trim().toLowerCase();
-      if (!/^[^@\s]+@admin\.com$/.test(address) || password !== 'DemoITIZ2026') return false;
+      if (!/^[^@\s]+@admin\.com$/.test(address) || password !== '12345678') return false;
       sessionStorage.setItem(sessionKey, address);
       return true;
     },
