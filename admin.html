@@ -16,11 +16,29 @@
     <div class="portal-container portal-content">
       <p id="admin-status" role="status">Comprobando acceso…</p>
       <p id="admin-login" hidden><a class="portal-action" href="login.html?volver=administracion">Iniciar sesión</a></p>
+      <p id="admin-demo-link" hidden><a class="portal-action" href="admin.html?demo=1">Probar el panel con datos ficticios</a></p>
+      <div id="admin-demo-info" class="portal-notice" hidden>
+        <p><strong>Modo demostración.</strong> Los cambios se guardan en este navegador y solo aparecen en la demo.</p>
+        <p id="admin-demo-account" hidden>Para probar la edición, busca <strong>alumno@ejemplo.invalid</strong>.</p>
+        <button id="admin-demo-logout" class="node-action-button" type="button" hidden>Cerrar sesión de prueba</button>
+      </div>
+      <section id="admin-demo-signin" class="academic-catalog" aria-labelledby="admin-demo-title" hidden>
+        <h2 id="admin-demo-title">Acceso de prueba</h2>
+        <p>Usa <strong>admin@admin.com</strong> con la contraseña <strong>DemoITIZ2026</strong>.</p>
+        <form id="admin-demo-form" class="request-form">
+          <div class="request-fields">
+            <label>Correo de prueba <input id="admin-demo-email" type="email" value="admin@admin.com" required></label>
+            <label>Contraseña de prueba <input id="admin-demo-password" type="password" required></label>
+          </div>
+          <button class="request-submit" type="submit">Entrar a la demo</button>
+          <p id="admin-demo-error" class="request-status" role="status"></p>
+        </form>
+      </section>
       <div id="admin-content" class="portal-content" hidden>
         <section class="academic-catalog" aria-labelledby="admin-accounts-title">
           <h2 id="admin-accounts-title">Cuentas</h2>
           <form id="admin-search" class="request-form">
-            <div class="request-fields"><label>Correo de una cuenta confirmada <input id="admin-email" type="email" required></label></div>
+            <div class="request-fields"><label>Correo de la cuenta <input id="admin-email" type="email" required></label></div>
             <button class="request-submit" type="submit">Buscar cuenta</button>
           </form>
           <form id="admin-account" class="request-form" hidden>
@@ -55,9 +73,10 @@
       </div>
     </div>
   </main>
+  <script defer src="horarios-data.js"></script>
+  <script defer src="admin-demo.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-client.js"></script>
-  <script defer src="horarios-data.js"></script>
   <script defer src="horarios-compartidos.js"></script>
   <script defer src="admin.js"></script>
 </body>

@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const schedule = window.ITIZ_SCHEDULE;
+  const demo = window.ITIZ_ADMIN_DEMO;
   const records = window.ITIZ_ACADEMIC_DATA.schedules;
   const accountStatus = $('admin-account-status');
   const scheduleStatus = $('admin-schedule-status');
@@ -22,11 +23,13 @@
     button.disabled = true;
     showStatus(accountStatus, 'Buscando…');
     try {
-      const { data, error } = await supabaseClient.rpc('itiz_buscar_cuenta', { p_correo: $('admin-email').value });
+      const email = $('admin-email').value;
+      const { data, error } = demo ? { data: [demo.findAccount(email)] }
+        : await supabaseClient.rpc('itiz_buscar_cuenta', { p_correo: email });
       if (error) throw error;
       const account = data?.[0];
       if (!account) {
-        showStatus(accountStatus, 'No se encontró una cuenta confirmada con ese correo.');
+        showStatus(accountStatus, demo ? 'Busca la cuenta de ejemplo alumno@ejemplo.invalid.' : 'No se encontró una cuenta confirmada con ese correo.');
         return;
       }
       selectedAccount = account;
@@ -53,13 +56,23 @@
     const button = event.submitter;
     button.disabled = true;
     try {
-      const { error } = await supabaseClient.rpc('itiz_editar_cuenta', {
+      const changes = {
         p_correo: account.correo,
-        p_nombre: $('admin-name').value || null,
+        p_nombre: $('admin-name').value.trim() || null,
         p_carrera: Number($('admin-career').value) || null,
         p_semestre: Number($('admin-semester').value) || null,
         p_admin: $('admin-role').checked
-      });
+      };
+      let error;
+      if (demo) {
+        if (!changes.p_nombre || changes.p_nombre.length < 2) {
+          showStatus(accountStatus, 'Escribe un nombre de al menos dos caracteres.');
+          return;
+        }
+        demo.saveAccount(changes);
+      } else {
+        ({ error } = await supabaseClient.rpc('itiz_editar_cuenta', changes));
+      }
       showStatus(accountStatus, error ? `No se guardaron los cambios. ${error.message}` : 'Cuenta actualizada.');
     } catch {
       showStatus(accountStatus, 'No se pudo verificar el guardado. Vuelve a buscar la cuenta.');
@@ -162,21 +175,32 @@
       return;
     }
     const teacher = $('admin-teacher').value.trim();
+    if (!teacher) { showStatus(scheduleStatus, 'Escribe el nombre del docente.'); return; }
+    if (blocks.length > 21 || blocks.some((item, index) => blocks.slice(index + 1).some((other) =>
+      item.dia === other.dia && item.inicio < other.fin && other.inicio < item.fin))) {
+      showStatus(scheduleStatus, 'El grupo admite hasta 21 sesiones sin cruces entre ellas.');
+      return;
+    }
     const conflict = findNewConflict(record, teacher, blocks);
     if (conflict) { showStatus(scheduleStatus, conflict); return; }
     const button = event.submitter;
     button.disabled = true;
     try {
-      const { error } = await supabaseClient.rpc('itiz_editar_horario', {
+      const changes = {
         p_carrera: record.career, p_semestre: record.semester, p_codigo: record.code, p_grupo: record.group,
         p_docente: teacher, p_sesiones: blocks
-      });
+      };
+      let error;
+      if (demo) demo.saveSchedule(changes);
+      else ({ error } = await supabaseClient.rpc('itiz_editar_horario', changes));
       if (error) {
         showStatus(scheduleStatus, `No se guardó el horario. ${error.message}`);
         return;
       }
       const refreshed = await schedule.loadAdjustments();
-      showStatus(scheduleStatus, refreshed ? 'Horario guardado. El mapa y Mi horario lo muestran al recargar.' : 'Horario guardado. Recarga para volver a consultar los cambios.');
+      const successMessage = demo ? 'Horario de prueba guardado en este navegador.'
+        : 'Horario guardado. El mapa y Mi horario lo muestran al recargar.';
+      showStatus(scheduleStatus, refreshed ? successMessage : 'Horario guardado. Recarga para volver a consultar los cambios.');
     } catch {
       showStatus(scheduleStatus, 'No se pudo verificar el guardado. Recarga antes de intentar nuevamente.');
     } finally {
@@ -184,8 +208,59 @@
     }
   }
 
+  async function openPanel(careers) {
+    for (const item of careers) $('admin-career').add(new Option(item.nombre, item.id));
+    for (const [key, name] of Object.entries(schedule.careers)) scheduleCareer.add(new Option(name, key));
+    for (let term = 1; term <= 9; term++) scheduleSemester.add(new Option(`${term}.º semestre`, term));
+    if (demo) scheduleSemester.value = '7';
+    scheduleAvailable = await schedule.ready;
+    if (!scheduleAvailable) showStatus(scheduleStatus, 'No se pudo consultar el catálogo editable.');
+    loadOffer();
+    $('admin-content').hidden = false;
+    $('admin-status').hidden = true;
+  }
+
+  async function initDemo() {
+    $('admin-demo-info').hidden = false;
+    $('admin-status').hidden = true;
+    $('admin-demo-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      try {
+        if (!demo.signIn($('admin-demo-email').value, $('admin-demo-password').value)) {
+          showStatus($('admin-demo-error'), 'Usa un correo @admin.com y la contraseña de la demo.');
+          return;
+        }
+        $('admin-demo-form').reset();
+        await showDemoPanel();
+      } catch {
+        showStatus($('admin-demo-error'), 'No se pudo iniciar la demo. Revisa el almacenamiento del navegador.');
+      }
+    });
+    $('admin-demo-logout').addEventListener('click', () => {
+      demo.signOut();
+      window.location.reload();
+    });
+
+    async function showDemoPanel() {
+      await openPanel(demo.careers);
+      $('admin-demo-signin').hidden = true;
+      $('admin-demo-account').hidden = false;
+      $('admin-demo-logout').hidden = false;
+    }
+
+    try {
+      if (demo.session()) await showDemoPanel();
+      else $('admin-demo-signin').hidden = false;
+    } catch {
+      $('admin-status').hidden = false;
+      showStatus($('admin-status'), 'No se pudo abrir la demo. Revisa el almacenamiento del navegador.');
+    }
+  }
+
   async function init() {
+    if (demo) return initDemo();
     const status = $('admin-status');
+    $('admin-demo-link').hidden = false;
     if (!supabaseClient) { showStatus(status, 'El servicio de acceso no está disponible.'); return; }
     try {
       const { data } = await supabaseClient.auth.getUser();
@@ -203,14 +278,8 @@
         if (event === 'SIGNED_OUT' || (session && session.user.id !== data.user.id)) window.location.reload();
       });
       const { data: careers } = await supabaseClient.from('carreras').select('id,nombre').order('nombre');
-      for (const item of careers ?? []) $('admin-career').add(new Option(item.nombre, item.id));
-      for (const [key, name] of Object.entries(schedule.careers)) scheduleCareer.add(new Option(name, key));
-      for (let term = 1; term <= 9; term++) scheduleSemester.add(new Option(`${term}.º semestre`, term));
-      scheduleAvailable = await schedule.ready;
-      if (!scheduleAvailable) showStatus(scheduleStatus, 'No se pudo consultar el catálogo editable de Supabase.');
-      loadOffer();
-      $('admin-content').hidden = false;
-      status.hidden = true;
+      await openPanel(careers ?? []);
+      $('admin-demo-link').hidden = true;
     } catch {
       showStatus(status, 'No se pudo abrir Administración.');
     }

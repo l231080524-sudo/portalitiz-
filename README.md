@@ -22,6 +22,8 @@ Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés 
 
 ## Administración
 
+Abre `admin.html?demo=1` para probar el panel con `admin@admin.com` y `DemoITIZ2026`. Busca `alumno@ejemplo.invalid` para editar un perfil y usa los grupos de ejemplo para editar horarios. Los cambios se guardan en el navegador de la demo y no se envían a Supabase.
+
 El registro estudiantil genera el correo `l<número de control>@iztapalapa.tecnm.mx`. La cuenta se activa al verificar el correo en Supabase.
 
 Para habilitar al primer administrador de `@admin.com`, registra en `itiz_privado.invitaciones_admin` la dirección exacta de una bandeja bajo tu control. Desde Authentication → Users envía la invitación a esa dirección y usa `login.html` como página de llegada. Al aceptar, la persona podrá establecer su contraseña y abrir `admin.html`. No publiques la invitación ni claves privadas del proyecto.
