@@ -22,10 +22,18 @@ Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés 
 
 ## Administración
 
-Abre `admin.html?demo=1` para probar el panel con `admin@admin.com` y `12345678`. Busca `alumno@ejemplo.invalid` para editar un perfil y usa los grupos de ejemplo para editar horarios. Los cambios se guardan en el navegador de la demo y no se envían a Supabase.
-
 El registro estudiantil genera el correo `l<número de control>@iztapalapa.tecnm.mx`. La cuenta se activa al verificar el correo en Supabase.
 
-Para habilitar al primer administrador de `@admin.com`, registra en `itiz_privado.invitaciones_admin` la dirección exacta de una bandeja bajo tu control. Desde Authentication → Users envía la invitación a esa dirección y usa `login.html` como página de llegada. Al aceptar, la persona podrá establecer su contraseña y abrir `admin.html`. No publiques la invitación ni claves privadas del proyecto.
+El responsable de Supabase puede asignar el primer rol administrativo a una cuenta institucional confirmada en ITIZ+. En el editor SQL, sustituye el correo del ejemplo por la dirección de la cuenta aprobada:
+
+```sql
+insert into itiz_privado.administradores (usuario_id)
+select id from auth.users
+where lower(email) = 'l000000000@iztapalapa.tecnm.mx'
+  and email_confirmed_at is not null
+on conflict (usuario_id) do nothing;
+```
+
+La persona entra a `admin.html` con su cuenta de ITIZ+. Para agregar otro administrador, busca su cuenta confirmada desde el panel, marca **Acceso de administrador** y guarda.
 
 El panel permite buscar cuentas confirmadas por correo, cambiar sus permisos y editar el nombre, carrera o semestre del alumno. También permite guardar cambios de docente y sesiones de grupos existentes. El mapa y Mi horario consultan esos ajustes al abrir la página.

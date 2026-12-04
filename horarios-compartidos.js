@@ -33,12 +33,10 @@
     [scheduleKey(career, semester, code, group), data[index]]));
 
   async function loadAdjustments() {
-    const demo = window.ITIZ_ADMIN_DEMO;
-    if (!demo && (typeof supabaseClient === 'undefined' || !supabaseClient)) return false;
+    if (typeof supabaseClient === 'undefined' || !supabaseClient) return false;
     try {
-      const { data: changes, error } = demo ? { data: demo.adjustments() }
-        : await supabaseClient.from('itiz_ajustes_horario')
-          .select('carrera,semestre,codigo,grupo,docente,sesiones').abortSignal(AbortSignal.timeout(5000));
+      const { data: changes, error } = await supabaseClient.from('itiz_ajustes_horario')
+        .select('carrera,semestre,codigo,grupo,docente,sesiones').abortSignal(AbortSignal.timeout(5000));
       if (error || !changes) return false;
       for (const { carrera, semestre, codigo, grupo, docente, sesiones } of changes) {
         const record = records.get(scheduleKey(carrera, semestre, codigo, grupo));

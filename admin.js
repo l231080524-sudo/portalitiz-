@@ -1,7 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const schedule = window.ITIZ_SCHEDULE;
-  const demo = window.ITIZ_ADMIN_DEMO;
   const records = window.ITIZ_ACADEMIC_DATA.schedules;
   const accountStatus = $('admin-account-status');
   const scheduleStatus = $('admin-schedule-status');
@@ -23,13 +22,11 @@
     button.disabled = true;
     showStatus(accountStatus, 'Buscando…');
     try {
-      const email = $('admin-email').value;
-      const { data, error } = demo ? { data: [demo.findAccount(email)] }
-        : await supabaseClient.rpc('itiz_buscar_cuenta', { p_correo: email });
+      const { data, error } = await supabaseClient.rpc('itiz_buscar_cuenta', { p_correo: $('admin-email').value });
       if (error) throw error;
       const account = data?.[0];
       if (!account) {
-        showStatus(accountStatus, demo ? 'Busca la cuenta de ejemplo alumno@ejemplo.invalid.' : 'No se encontró una cuenta confirmada con ese correo.');
+        showStatus(accountStatus, 'No se encontró una cuenta confirmada con ese correo.');
         return;
       }
       selectedAccount = account;
@@ -63,17 +60,16 @@
         p_semestre: Number($('admin-semester').value) || null,
         p_admin: $('admin-role').checked
       };
-      let error;
-      if (demo) {
-        if (!changes.p_nombre || changes.p_nombre.length < 2) {
-          showStatus(accountStatus, 'Escribe un nombre de al menos dos caracteres.');
-          return;
-        }
-        demo.saveAccount(changes);
-      } else {
-        ({ error } = await supabaseClient.rpc('itiz_editar_cuenta', changes));
+      const { error } = await supabaseClient.rpc('itiz_editar_cuenta', changes);
+      if (error) {
+        showStatus(accountStatus, `No se guardaron los cambios. ${error.message}`);
+        return;
       }
-      showStatus(accountStatus, error ? `No se guardaron los cambios. ${error.message}` : 'Cuenta actualizada.');
+      const roleChanged = changes.p_admin !== account.administrador;
+      account.administrador = changes.p_admin;
+      showStatus(accountStatus, roleChanged
+        ? (changes.p_admin ? 'Se otorgó acceso de administrador.' : 'Se retiró el acceso de administrador.')
+        : 'Cuenta actualizada.');
     } catch {
       showStatus(accountStatus, 'No se pudo verificar el guardado. Vuelve a buscar la cuenta.');
     } finally {
@@ -190,17 +186,14 @@
         p_carrera: record.career, p_semestre: record.semester, p_codigo: record.code, p_grupo: record.group,
         p_docente: teacher, p_sesiones: blocks
       };
-      let error;
-      if (demo) demo.saveSchedule(changes);
-      else ({ error } = await supabaseClient.rpc('itiz_editar_horario', changes));
+      const { error } = await supabaseClient.rpc('itiz_editar_horario', changes);
       if (error) {
         showStatus(scheduleStatus, `No se guardó el horario. ${error.message}`);
         return;
       }
       const refreshed = await schedule.loadAdjustments();
-      const successMessage = demo ? 'Horario de prueba guardado en este navegador.'
-        : 'Horario guardado. El mapa y Mi horario lo muestran al recargar.';
-      showStatus(scheduleStatus, refreshed ? successMessage : 'Horario guardado. Recarga para volver a consultar los cambios.');
+      showStatus(scheduleStatus, refreshed ? 'Horario guardado. El mapa y Mi horario lo muestran al recargar.'
+        : 'Horario guardado. Recarga para volver a consultar los cambios.');
     } catch {
       showStatus(scheduleStatus, 'No se pudo verificar el guardado. Recarga antes de intentar nuevamente.');
     } finally {
@@ -212,7 +205,6 @@
     for (const item of careers) $('admin-career').add(new Option(item.nombre, item.id));
     for (const [key, name] of Object.entries(schedule.careers)) scheduleCareer.add(new Option(name, key));
     for (let term = 1; term <= 9; term++) scheduleSemester.add(new Option(`${term}.º semestre`, term));
-    if (demo) scheduleSemester.value = '7';
     scheduleAvailable = await schedule.ready;
     if (!scheduleAvailable) showStatus(scheduleStatus, 'No se pudo consultar el catálogo editable.');
     loadOffer();
@@ -220,47 +212,8 @@
     $('admin-status').hidden = true;
   }
 
-  async function initDemo() {
-    $('admin-demo-info').hidden = false;
-    $('admin-status').hidden = true;
-    $('admin-demo-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      try {
-        if (!demo.signIn($('admin-demo-email').value, $('admin-demo-password').value)) {
-          showStatus($('admin-demo-error'), 'Usa un correo @admin.com y la contraseña de la demo.');
-          return;
-        }
-        $('admin-demo-form').reset();
-        await showDemoPanel();
-      } catch {
-        showStatus($('admin-demo-error'), 'No se pudo iniciar la demo. Revisa el almacenamiento del navegador.');
-      }
-    });
-    $('admin-demo-logout').addEventListener('click', () => {
-      demo.signOut();
-      window.location.reload();
-    });
-
-    async function showDemoPanel() {
-      await openPanel(demo.careers);
-      $('admin-demo-signin').hidden = true;
-      $('admin-demo-account').hidden = false;
-      $('admin-demo-logout').hidden = false;
-    }
-
-    try {
-      if (demo.session()) await showDemoPanel();
-      else $('admin-demo-signin').hidden = false;
-    } catch {
-      $('admin-status').hidden = false;
-      showStatus($('admin-status'), 'No se pudo abrir la demo. Revisa el almacenamiento del navegador.');
-    }
-  }
-
   async function init() {
-    if (demo) return initDemo();
     const status = $('admin-status');
-    $('admin-demo-link').hidden = false;
     if (!supabaseClient) { showStatus(status, 'El servicio de acceso no está disponible.'); return; }
     try {
       const { data } = await supabaseClient.auth.getUser();
@@ -279,7 +232,6 @@
       });
       const { data: careers } = await supabaseClient.from('carreras').select('id,nombre').order('nombre');
       await openPanel(careers ?? []);
-      $('admin-demo-link').hidden = true;
     } catch {
       showStatus(status, 'No se pudo abrir Administración.');
     }
