@@ -9,7 +9,7 @@ Sirve esta carpeta como sitio estático y abre `index.html`. El menú enlaza a l
 Si instalas el portal en otro proyecto Supabase:
 
 1. Configura su URL y su clave publicable en `supabase-client.js`.
-2. Ejecuta `supabase_setup.sql` en el editor SQL. El script prepara las tablas, los permisos de acceso, el trigger que crea el perfil del alumno al registrarse y la función de acceso por número de control. Carga el catálogo inicial cuando la tabla de carreras está vacía.
+2. En un proyecto nuevo ejecuta `supabase_setup.sql` y después `supabase_portal.sql`. El primero crea el catálogo y los perfiles. El segundo agrega solicitudes, las reglas de registro, roles administrativos y ajustes de horario. En el proyecto ITIZ+ existente, con `carreras` y `alumnos` ya creadas, basta `supabase_portal.sql`.
 3. Habilita el proveedor de correo en Auth y agrega la URL publicada de `login.html` a las URLs permitidas de redirección. Si la confirmación de correo está habilitada, el estudiante confirma su cuenta antes de ingresar.
 
 ## GitHub Pages
@@ -18,4 +18,12 @@ Publica el contenido completo de esta carpeta, incluidos el plano y los scripts,
 
 ## Solicitudes estudiantiles
 
-Ejecuta la versión actualizada de `supabase_setup.sql` en el proyecto Supabase configurado, incluso si las tablas ya existen. Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés en `public.solicitudes`. Cada cuenta puede crear y consultar sus propias solicitudes. El folio identifica el envío registrado para que Servicios Escolares pueda consultarlo en Supabase.
+Trámites guarda las solicitudes de ingreso, actividad, recuperación e inglés en `public.solicitudes`. Cada cuenta puede crear y consultar sus propias solicitudes. La inscripción simulada y su historial de $0.00 se guardan en el navegador.
+
+## Administración
+
+El registro estudiantil genera el correo `l<número de control>@iztapalapa.tecnm.mx`. La cuenta se activa al verificar el correo en Supabase.
+
+Para habilitar al primer administrador de `@admin.com`, registra en `itiz_privado.invitaciones_admin` la dirección exacta de una bandeja bajo tu control. Desde Authentication → Users envía la invitación a esa dirección y usa `login.html` como página de llegada. Al aceptar, la persona podrá establecer su contraseña y abrir `admin.html`. No publiques la invitación ni claves privadas del proyecto.
+
+El panel permite buscar cuentas confirmadas por correo, cambiar sus permisos y editar el nombre, carrera o semestre del alumno. También permite guardar cambios de docente y sesiones de grupos existentes. El mapa y Mi horario consultan esos ajustes al abrir la página.

@@ -1,5 +1,7 @@
-const accountLabel = document.querySelector('[data-account-link] .login-label');
+const accountLink = document.querySelector('[data-account-link]');
 
 supabaseClient?.auth.onAuthStateChange((_event, session) => {
-  accountLabel.textContent = session ? 'Mi cuenta' : 'Iniciar sesión';
+  if (!accountLink) return;
+  accountLink.href = session ? 'cuenta.html' : 'login.html';
+  accountLink.querySelector('.login-label').textContent = session ? 'Mi cuenta' : 'Iniciar sesión';
 });

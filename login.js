@@ -17,6 +17,7 @@ const authTabs = loginTab.closest('[role="tablist"]');
 const resetPanel = $('resetPanel');
 const resetForm = $('resetForm');
 let recoveringPassword = false;
+const acceptingInvite = document.documentElement.dataset.authFlow === 'invite';
 let careerLoadError = '';
 
 function setMessage(element, message = '', type = '') {
@@ -85,7 +86,9 @@ function currentAuthPageUrl() {
 
 function afterLoginUrl() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('volver') !== 'tramites') return 'index.html';
+  if (params.get('volver') === 'administracion') return 'admin.html';
+  if (params.get('volver') === 'inscripcion') return 'cuenta.html#inscripcion';
+  if (params.get('volver') !== 'tramites') return 'cuenta.html';
   const requestType = params.get('solicitud');
   const validTypes = ['ingreso', 'actividad', 'recuperacion', 'ingles'];
   return validTypes.includes(requestType) ? `tramites.html#${requestType}` : 'tramites.html';
@@ -93,6 +96,10 @@ function afterLoginUrl() {
 
 function normalizeText(value) {
   return value.trim().replace(/\s+/g, ' ');
+}
+
+function institutionalEmail(matricula) {
+  return /^\d{1,20}$/.test(matricula) ? `l${matricula}@iztapalapa.tecnm.mx` : '';
 }
 
 function translateSupabaseError(error) {
@@ -228,7 +235,7 @@ async function handleRegister(event) {
   const matricula = normalizeText($('registerMatricula').value);
   const apellidoPaterno = normalizeText($('registerApellidoPaterno').value);
   const apellidoMaterno = normalizeText($('registerApellidoMaterno').value);
-  const correo = normalizeText($('registerEmail').value).toLowerCase();
+  const correo = institutionalEmail(matricula);
   const carreraId = $('registerCareer').value;
   const semestre = Number($('registerSemester').value);
   const password = $('registerPassword').value;
@@ -240,8 +247,8 @@ async function handleRegister(event) {
     fieldError('registerName', 'registerNameError', 'Escribe tu nombre.');
     valid = false;
   }
-  if (!matricula) {
-    fieldError('registerMatricula', 'registerMatriculaError', 'Ingresa tu número de control.');
+  if (!correo) {
+    fieldError('registerMatricula', 'registerMatriculaError', 'Escribe tu número de control usando solo dígitos.');
     valid = false;
   }
   if (!apellidoPaterno) {
@@ -250,10 +257,6 @@ async function handleRegister(event) {
   }
   if (!apellidoMaterno) {
     fieldError('registerApellidoMaterno', 'registerApellidoMaternoError', 'Ingresa tu apellido materno.');
-    valid = false;
-  }
-  if (!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
-    fieldError('registerEmail', 'registerEmailError', 'Escribe un correo electrónico válido.');
     valid = false;
   }
   if (!carreraId) {
@@ -283,6 +286,8 @@ async function handleRegister(event) {
       email: correo,
       password,
       options: {
+        ...(window.location.protocol === 'https:' || window.location.protocol === 'http:'
+          ? { emailRedirectTo: currentAuthPageUrl() } : {}),
         data: {
           matricula,
           nombre,
@@ -401,6 +406,10 @@ async function handlePasswordReset(event) {
   try {
     const { error } = await supabaseClient.auth.updateUser({ password });
     if (error) throw error;
+    if (acceptingInvite) {
+      window.location.href = 'admin.html';
+      return;
+    }
     recoveringPassword = false;
     resetForm.reset();
     resetPanel.hidden = true;
@@ -417,6 +426,7 @@ async function handlePasswordReset(event) {
 
 async function refreshSessionState() {
   const { data } = await supabaseClient.auth.getSession();
+  if (acceptingInvite && data?.session) showPasswordReset();
   logoutButton.classList.toggle('hidden', recoveringPassword || !data?.session);
 }
 
@@ -440,6 +450,10 @@ function bindTabs() {
 async function init() {
   bindTabs();
   bindPasswordToggles();
+  const control = $('registerMatricula');
+  const updateEmail = () => { $('registerEmail').value = institutionalEmail(normalizeText(control.value)); };
+  control.addEventListener('input', updateEmail);
+  updateEmail();
   loginForm.addEventListener('submit', handleLogin);
   registerForm.addEventListener('submit', handleRegister);
   resetForm.addEventListener('submit', handlePasswordReset);

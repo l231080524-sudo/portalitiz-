@@ -62,8 +62,18 @@
           <div class="academic-catalog-header">
             <h2 id="materias-title">Materias por semestre</h2>
             <p id="curriculumPlan"></p>
-            <a id="curriculumSource" class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php">Ver retícula oficial ↗</a>
+            <div class="academic-actions">
+              <button id="curriculumFullPlan" class="node-action-button primary" type="button">Ver retícula completa aquí</button>
+              <a id="curriculumSource" class="portal-action" href="https://www.iztapalapa.tecnm.mx/oferta_educativa/carreras/carreras.php" target="_blank" rel="noopener">Fuente oficial ↗</a>
+            </div>
           </div>
+          <p id="curriculumStats" class="academic-stats"></p>
+          <details class="academic-overview">
+            <summary>Créditos y formación complementaria</summary>
+            <dl id="curriculumCredits" class="academic-facts"></dl>
+            <p id="curriculumFormation"></p>
+            <p>Consulta las opciones de inglés y actividades complementarias en <a href="actividades.html">Actividades</a>, y los formatos de servicio social y residencias en <a href="tramites.html#gestiones-titulo">Trámites</a>.</p>
+          </details>
           <form class="academic-filters" id="curriculumFilters" role="search" aria-label="Buscar materias">
             <label>Carrera
               <select id="curriculumCareer">
@@ -90,10 +100,22 @@
             <label>Materia o clave
               <input id="curriculumQuery" type="search" placeholder="Ej. Cálculo o ACF-0901" />
             </label>
+            <label>Área de formación
+              <select id="curriculumArea"><option value="">Todas las áreas</option></select>
+            </label>
           </form>
           <p id="curriculumResults" class="academic-results" role="status"></p>
           <div id="curriculumCourses"></div>
+          <p class="academic-results">Para revisar los grupos y horarios de tu inscripción, entra a <a href="https://itiztapalapa1.mindbox.app/login/student" target="_blank" rel="noopener">MindBox del instituto ↗</a>.</p>
           <noscript><p>Activa JavaScript para filtrar las materias o abre el enlace a la oferta educativa oficial.</p></noscript>
+          <dialog id="curriculumViewer" class="academic-viewer" aria-labelledby="viewerTitle">
+            <div class="academic-viewer-header">
+              <h3 id="viewerTitle"></h3>
+              <form method="dialog"><button class="back-button" type="submit" autofocus>Cerrar</button></form>
+            </div>
+            <p><a id="viewerExternal" class="portal-action" target="_blank" rel="noopener">Consultar el PDF original ↗</a></p>
+            <div id="viewerPlan" class="academic-plan-grid"></div>
+          </dialog>
         </section>
         <article id="sistemas" class="portal-card theme-blue" aria-labelledby="sistemas-titulo">
           <header class="portal-card-header">

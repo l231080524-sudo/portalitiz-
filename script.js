@@ -331,10 +331,29 @@ function onTouchMove(event) {
 }
 function stopTouchPan() { state.lastPinchDist=null; state.panStart=null; applyMapTransform(true); }
 
+function setupUnmappedRooms(requestedRoom, scheduledRooms) {
+  const form = $('#unmappedRoomForm');
+  const select = $('#unmappedRoomSelect');
+  const mapped = new Set(mapNodes.flatMap((node) => node.classrooms ?? []));
+  const unmapped = [...scheduledRooms].filter((room) => room && !mapped.has(room))
+    .sort((a, b) => a.localeCompare(b, 'es', { numeric:true }));
+  if (!unmapped.length) return;
+
+  select.replaceChildren(...unmapped.map((room) => new Option(roomSchedule.label(room), room)));
+  if (unmapped.includes(requestedRoom)) select.value = requestedRoom;
+  form.hidden = false;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    roomSchedule.show(select.value);
+  });
+}
+
 function init() {
   const params = new URLSearchParams(window.location.search);
   const requestedRoom = params.get('salon');
-  const linkedRoom = requestedRoom && /^(?:\d{1,2}|LAB[A-Z]+)$/.test(requestedRoom) ? requestedRoom : '';
+  const scheduledRooms = roomSchedule.rooms();
+  const linkedRoom = requestedRoom && (scheduledRooms.has(requestedRoom)
+    || mapNodes.some((node) => node.classrooms?.includes(requestedRoom))) ? requestedRoom : '';
   const roomNode = mapNodes.find((node) => node.classrooms?.includes(linkedRoom));
   state.selectedNode = roomNode?.id ?? getNode(params.get('ubicacion'))?.id ?? null;
   state.selectedRoom = linkedRoom;
@@ -343,6 +362,7 @@ function init() {
   renderMapPins();
   renderInfoPanel();
   applyMapTransform(false);
+  setupUnmappedRooms(linkedRoom, scheduledRooms);
   if (linkedRoom) roomSchedule.show(linkedRoom);
 
   campusMap.addEventListener('error', () => {
@@ -378,4 +398,4 @@ function init() {
   mapStage.addEventListener('touchend',stopTouchPan);
 }
 
-document.addEventListener('DOMContentLoaded',init);
+document.addEventListener('DOMContentLoaded', () => window.ITIZ_SCHEDULE.ready.then(init));

@@ -470,6 +470,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .room-schedule-table-wrap::-webkit-scrollbar { display: block; height: 8px; }
 .room-schedule-table-wrap::-webkit-scrollbar-thumb { background: #a6b9cc; border-radius: 8px; }
 .room-schedule-table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: .9rem; }
+.room-schedule-table caption { padding: 9px 12px; text-align: left; color: var(--muted-foreground); }
+.room-schedule-filters { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 14px; }
+.room-schedule-filters label { display: grid; gap: 4px; font-size: .88rem; font-weight: 600; }
+.room-schedule-filters select {
+  min-height: 38px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--foreground);
+}
+.room-group-type { display: block; color: var(--muted-foreground); white-space: nowrap; }
+#accountContent { padding: 0; }
+#accountContent[hidden] { display: none; }
+.account-sections { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-sections a { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+#enrollment-courses small { color: var(--muted-foreground); font-weight: 400; }
+#enrollment-check:empty { margin: 0; }
+#history-print { align-self: end; }
+#admin-content { padding: 0; }
+#admin-account, #admin-sessions { margin-top: 18px; }
+.admin-slot { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.admin-slot .node-action-button { justify-self: start; }
+@media print {
+  .printing-report .navbar, .printing-report .portal-hero, .printing-report #accountStatus,
+  .printing-report #accountContent > :not(#historico), .printing-report #historico > :not(#history-report) { display: none; }
+  .printing-report .portal-content, .printing-report #historico { padding: 0; border: 0; }
+  .printing-report #history-report .room-schedule-table { min-width: 0; }
+  .printing-report #history-report .room-schedule-table thead th { background: #fff; color: #111; }
+}
 .room-schedule-table th, .room-schedule-table td { padding: 11px 12px; text-align: left; }
 .room-schedule-table thead th { background: var(--primary); color: #fff; }
 .room-schedule-table td, .room-schedule-table tbody th { border-top: 1px solid var(--border); }
@@ -486,9 +517,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .academic-catalog h2 { margin: 0 0 12px; font-size: clamp(1.45rem, 3vw, 1.95rem); }
 .academic-catalog-header p { margin: 0 0 8px; color: var(--muted-foreground); }
+.academic-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.academic-actions button { padding: 9px 12px; font-size: .86rem; }
+.academic-stats { margin: 16px 0 10px; color: var(--primary); font-weight: 700; }
+.academic-overview { padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+.academic-overview p { margin: 10px 0 0; font-size: .9rem; }
+.academic-overview summary, .academic-details summary { color: var(--primary); font-weight: 700; cursor: pointer; }
+.academic-overview summary:focus-visible, .academic-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .academic-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.2fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
   padding: 14px;
@@ -530,11 +568,50 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   overflow-wrap: anywhere;
 }
 .academic-course span { color: var(--muted-foreground); font-size: .86rem; }
+.academic-course .academic-area { color: var(--accent); font-weight: 700; }
 .academic-course a { align-self: flex-start; margin-top: auto; padding-top: 4px; }
+.academic-details { margin-top: 7px; padding-top: 8px; border-top: 1px solid var(--border); font-size: .86rem; }
+.academic-facts { display: grid; gap: 5px; margin: 10px 0; font-size: .86rem; }
+.academic-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.academic-facts dt { color: var(--muted-foreground); }
+.academic-facts dd { margin: 0; text-align: right; font-weight: 700; }
+.academic-overview .academic-facts { max-width: 32rem; }
+.academic-related-label { margin: 8px 0 4px; font-weight: 700; }
+.academic-text-button {
+  display: block;
+  width: fit-content;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-size: .86rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.academic-viewer {
+  width: min(1024px, calc(100% - 24px));
+  max-height: 94dvh;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--foreground);
+}
+.academic-viewer::backdrop { background: rgb(15 29 50 / .62); }
+.academic-viewer-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.academic-viewer-header h3 { margin: 0; }
+.academic-viewer p { margin: 10px 0; }
+.academic-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.academic-plan-term { overflow: hidden; border: 1px solid var(--border); border-radius: 10px; }
+.academic-plan-term h4 { margin: 0; padding: 9px 12px; background: #eef3fa; color: var(--primary); }
+.academic-plan-term ul { list-style: none; padding: 0; margin: 0; }
+.academic-plan-term li { padding: 7px 12px; border-top: 1px solid var(--border); }
+.academic-plan-term small { color: var(--muted-foreground); }
 @media (max-width: 780px) {
-  .academic-filters, .academic-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .academic-filters label:last-child { grid-column: 1 / -1; }
+  .academic-filters, .academic-courses, .academic-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 490px) {
-  .academic-filters, .academic-courses { grid-template-columns: minmax(0, 1fr); }
+  .academic-filters, .academic-courses, .academic-plan-grid { grid-template-columns: minmax(0, 1fr); }
 }

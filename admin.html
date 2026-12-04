@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITIZ+ — Administración</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar"><div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">IT</span><span class="brand-name">ITIZ<span>+</span></span></a>
+    <nav class="nav-links" aria-label="Navegación principal"><a href="cuenta.html">Mi cuenta</a><a href="mapa.html">Mapa</a></nav>
+  </div></header>
+  <main class="portal-page">
+    <header class="portal-hero"><div class="portal-container"><h1>Administración</h1></div></header>
+    <div class="portal-container portal-content">
+      <p id="admin-status" role="status">Comprobando acceso…</p>
+      <p id="admin-login" hidden><a class="portal-action" href="login.html?volver=administracion">Iniciar sesión</a></p>
+      <div id="admin-content" class="portal-content" hidden>
+        <section class="academic-catalog" aria-labelledby="admin-accounts-title">
+          <h2 id="admin-accounts-title">Cuentas</h2>
+          <form id="admin-search" class="request-form">
+            <div class="request-fields"><label>Correo de una cuenta confirmada <input id="admin-email" type="email" required></label></div>
+            <button class="request-submit" type="submit">Buscar cuenta</button>
+          </form>
+          <form id="admin-account" class="request-form" hidden>
+            <p id="admin-found"></p>
+            <fieldset id="admin-student" class="request-fields">
+              <legend>Perfil del alumno</legend>
+              <label>Nombre <input id="admin-name" maxlength="120" required></label>
+              <label>Carrera <select id="admin-career" required></select></label>
+              <label>Semestre <input id="admin-semester" type="number" min="1" max="9" required></label>
+            </fieldset>
+            <p><label><input id="admin-role" type="checkbox"> Acceso de administrador</label></p>
+            <button class="request-submit" type="submit">Guardar cuenta</button>
+          </form>
+          <p id="admin-account-status" role="status"></p>
+        </section>
+        <section class="academic-catalog" aria-labelledby="admin-schedule-title">
+          <h2 id="admin-schedule-title">Horarios y docentes</h2>
+          <form id="admin-schedule" class="request-form">
+            <div class="request-fields">
+              <label>Carrera <select id="admin-schedule-career"></select></label>
+              <label>Semestre <select id="admin-schedule-semester"></select></label>
+              <label>Materia y grupo <select id="admin-course" required></select></label>
+              <label>Docente <input id="admin-teacher" maxlength="120" required></label>
+            </div>
+            <fieldset id="admin-sessions"><legend>Sesiones</legend><div id="admin-slots"></div>
+              <button id="admin-add-slot" class="node-action-button" type="button">Agregar sesión</button>
+            </fieldset>
+            <button id="admin-save-schedule" class="request-submit" type="submit" disabled>Guardar horario</button>
+          </form>
+          <p id="admin-schedule-status" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="horarios-data.js"></script>
+  <script defer src="horarios-compartidos.js"></script>
+  <script defer src="admin.js"></script>
+</body>
+</html>

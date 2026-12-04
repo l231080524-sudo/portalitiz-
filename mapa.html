@@ -117,16 +117,36 @@
           <div id="infoPanel" class="info-panel"></div>
         </div>
 
+        <form id="unmappedRoomForm" class="map-schedule-link" hidden>
+          <label for="unmappedRoomSelect">Aulas con horario que no aparecen en el plano</label>
+          <div>
+            <select id="unmappedRoomSelect"></select>
+            <button class="node-action-button primary" type="submit" aria-controls="horario-salon">Ver horario</button>
+          </div>
+        </form>
+
         <section id="horario-salon" class="room-schedule" aria-labelledby="roomScheduleTitle" hidden>
           <h2 id="roomScheduleTitle" tabindex="-1"></h2>
+          <div class="room-schedule-filters">
+            <label>Carrera <select id="roomCareer"><option value="">Todas</option></select></label>
+            <label>Hora de inicio
+              <select id="roomShift">
+                <option value="">Todo el día</option>
+                <option value="morning">Antes de las 14:00</option>
+                <option value="afternoon">Desde las 14:00</option>
+              </select>
+            </label>
+          </div>
           <p id="roomScheduleMessage" role="status" hidden></p>
           <div class="room-schedule-table-wrap" role="region" aria-labelledby="roomScheduleTitle" tabindex="0">
             <table class="room-schedule-table">
+              <caption>Sesiones registradas en las capturas de agosto–diciembre de 2026</caption>
               <thead><tr>
                 <th scope="col">Día</th>
                 <th scope="col">Hora</th>
                 <th scope="col">Materia</th>
                 <th scope="col">Grupo</th>
+                <th scope="col">Carrera</th>
                 <th scope="col">Docente</th>
               </tr></thead>
               <tbody id="roomScheduleRows"></tbody>
@@ -139,11 +159,12 @@
     <footer class="footer">© 2026 Instituto Tecnológico de Iztapalapa · ITIZ+ · Todos los derechos reservados</footer>
   </div>
 
-  <script defer src="horarios-data.js"></script>
-  <script defer src="horarios.js"></script>
-  <script defer src="script.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="supabase-client.js"></script>
+  <script defer src="horarios-data.js"></script>
+  <script defer src="horarios-compartidos.js"></script>
+  <script defer src="horarios.js"></script>
+  <script defer src="script.js"></script>
   <script defer src="session.js"></script>
 </body>
 </html>

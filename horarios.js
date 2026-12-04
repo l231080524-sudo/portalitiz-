@@ -1,59 +1,58 @@
 const roomSchedule = (() => {
+  const { sessions, careers, roomLabel, groupType } = window.ITIZ_SCHEDULE;
   const section = document.getElementById('horario-salon');
   const title = document.getElementById('roomScheduleTitle');
   const message = document.getElementById('roomScheduleMessage');
   const rows = document.getElementById('roomScheduleRows');
   const table = rows.closest('.room-schedule-table-wrap');
-  const weekdays = [
-    ['lu', 'Lunes'], ['ma', 'Martes'], ['mi', 'Miércoles'], ['ju', 'Jueves'],
-    ['vi', 'Viernes'], ['sa', 'Sábado'], ['do', 'Domingo']
-  ];
+  const career = document.getElementById('roomCareer');
+  const shift = document.getElementById('roomShift');
+  let currentRoom = '';
 
-  function label(room) {
-    return room.startsWith('LAB') ? `Laboratorio ${room}` : `Salón ${room}`;
+  for (const [key, name] of Object.entries(careers)) career.add(new Option(name, key));
+
+  function render() {
+    const matches = sessions.filter(({ room, record, afternoon }) =>
+      room === currentRoom && (!career.value || career.value === record.career)
+      && (!shift.value || afternoon === (shift.value === 'afternoon'))
+    );
+    const content = document.createDocumentFragment();
+    for (const { day, time, record } of matches) {
+      const row = document.createElement('tr');
+      const type = groupType(record.group);
+      for (const value of [day, time, record.subject, record.group, careers[record.career], record.teacher]) {
+        row.insertCell().textContent = value;
+      }
+      if (type) {
+        const hint = document.createElement('small');
+        hint.className = 'room-group-type';
+        hint.textContent = type;
+        row.cells[3].append(hint);
+      }
+      content.append(row);
+    }
+    rows.replaceChildren(content);
+    message.hidden = matches.length > 0;
+    message.textContent = 'No hay sesiones registradas para esta aula con los filtros elegidos.';
+    table.hidden = !matches.length;
   }
 
   function show(room) {
-    const records = window.ITIZ_ACADEMIC_DATA?.schedules;
-    const scheduleRows = document.createDocumentFragment();
-
-    for (const [day, dayName] of weekdays) {
-      const sessions = [];
-      for (const record of records ?? []) {
-        const slot = record.slots[day];
-        if (!slot) continue;
-        const [time, classroom] = slot.split('|');
-        if (classroom === room) sessions.push({ time, record });
-      }
-
-      sessions.sort((a, b) => a.time.localeCompare(b.time));
-      for (const { time, record } of sessions) {
-        const row = document.createElement('tr');
-        for (const value of [dayName, time, record.subject, record.group, record.teacher]) {
-          const cell = row.insertCell();
-          cell.textContent = value;
-        }
-        scheduleRows.append(row);
-      }
-    }
-
-    const hasSessions = scheduleRows.childElementCount > 0;
-    title.textContent = `Horario · ${label(room)}`;
-    message.textContent = records
-      ? 'Todavía no hay clases registradas para este salón.'
-      : 'No se pudo cargar el horario. Vuelve a cargar la página.';
-    message.hidden = hasSessions;
-    table.hidden = !hasSessions;
-    rows.replaceChildren(scheduleRows);
+    currentRoom = room;
+    title.textContent = `Horario · ${roomLabel(room)}`;
     section.hidden = false;
-
-    title.focus({ preventScroll: true });
-    section.scrollIntoView({ block: 'start' });
+    render();
+    title.focus({ preventScroll:true });
+    section.scrollIntoView({ block:'start' });
   }
 
-  function hide() {
-    section.hidden = true;
-  }
+  career.addEventListener('change', render);
+  shift.addEventListener('change', render);
 
-  return { label, show, hide };
+  return {
+    label: roomLabel,
+    rooms: () => new Set(sessions.map((session) => session.room)),
+    show,
+    hide: () => { section.hidden = true; }
+  };
 })();

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITIZ+ — Mi cuenta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="account-page">
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">IT</span><span class="brand-name">ITIZ<span>+</span></span></a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a><a href="mapa.html">Mapa</a><a href="carreras.html">Carreras</a><a href="tramites.html">Trámites</a><a id="account-admin" href="admin.html" hidden>Administración</a>
+      </nav>
+      <button id="accountLogout" class="node-action-button" type="button" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+  <main class="portal-page">
+    <header class="portal-hero">
+      <div class="portal-container">
+        <h1>Mi cuenta</h1>
+        <p id="accountProfile" class="portal-intro" hidden></p>
+      </div>
+    </header>
+    <div class="portal-container portal-content">
+      <p id="accountStatus" class="portal-notice" role="status">Comprobando sesión…</p>
+      <p id="accountLogin" hidden><a class="portal-action" href="login.html?volver=inscripcion">Iniciar sesión o crear cuenta →</a></p>
+      <div id="accountContent" class="portal-content" hidden>
+        <nav class="account-sections" aria-label="Secciones de mi cuenta">
+          <a href="#inscripcion">Inscripción</a><a href="#mi-horario">Mi horario</a><a href="#historico">Histórico</a><a href="#pagos-demo">Pagos</a><a href="#mis-solicitudes">Mis solicitudes</a>
+        </nav>
+        <section id="inscripcion" class="academic-catalog" aria-labelledby="enrollment-title">
+          <h2 id="enrollment-title">Inscripción simulada</h2>
+          <p>Elige un grupo completo o combina grupos materia por materia. La oferta corresponde a agosto–diciembre de 2026. La simulación es gratuita y se guarda en este navegador.</p>
+          <form id="enrollment-form" class="request-form">
+            <fieldset>
+              <legend>Carga académica</legend>
+              <div class="room-schedule-filters">
+                <label>Carrera <select id="accountCareer" required><option value="">Selecciona una carrera</option></select></label>
+                <label>Semestre <select id="accountSemester" required><option value="">Selecciona un semestre</option></select></label>
+                <label>Grupo completo <select id="enrollment-group" disabled></select></label>
+              </div>
+              <p id="enrollment-offer" role="status"></p>
+              <div id="enrollment-courses" class="request-fields"></div>
+              <p id="enrollment-check" role="status"></p>
+              <button id="enrollment-save" class="request-submit" type="submit" disabled>Guardar inscripción simulada</button>
+              <p id="enrollment-result" class="request-status" role="status"></p>
+            </fieldset>
+          </form>
+        </section>
+        <section id="mi-horario" class="academic-catalog" aria-labelledby="myScheduleTitle">
+          <h2 id="myScheduleTitle">Mi horario</h2>
+          <div class="room-schedule-filters">
+            <label>Día <select id="accountDay" disabled><option value="">Toda la semana</option></select></label>
+          </div>
+          <p id="accountScheduleStatus" role="status"></p>
+          <div id="accountScheduleTable" class="room-schedule-table-wrap" role="region" aria-label="Horario de la inscripción simulada" tabindex="0" hidden>
+            <table class="room-schedule-table">
+              <thead><tr><th scope="col">Día</th><th scope="col">Hora</th><th scope="col">Materia</th><th scope="col">Grupo</th><th scope="col">Aula</th><th scope="col">Docente</th></tr></thead>
+              <tbody id="accountScheduleRows"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="historico" class="academic-catalog" aria-labelledby="history-title">
+          <h2 id="history-title">Histórico académico</h2>
+          <div class="room-schedule-filters">
+            <label>Periodo de ejemplo <select id="history-period"></select></label>
+            <button id="history-print" class="node-action-button" type="button">Imprimir boleta de ejemplo</button>
+          </div>
+          <div id="history-report">
+            <h3 id="history-report-title">Boleta de ejemplo</h3>
+            <p>Datos ficticios · Sin validez oficial</p>
+            <div class="room-schedule-table-wrap" role="region" aria-label="Boleta de ejemplo" tabindex="0">
+              <table class="room-schedule-table">
+                <thead><tr><th scope="col">Materia</th><th scope="col">Créditos</th><th scope="col">Calificación</th></tr></thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+            <p id="history-summary"></p>
+          </div>
+          <p><a id="account-curriculum" class="portal-action" href="carreras.html#materias">Consultar retícula →</a></p>
+        </section>
+        <section id="pagos-demo" class="academic-catalog" aria-labelledby="payments-title">
+          <h2 id="payments-title">Historial de pagos</h2>
+          <p>La inscripción simulada es gratuita.</p>
+          <p id="payments-empty">Tu inscripción aparecerá aquí cuando la guardes.</p>
+          <div id="payments-table" class="room-schedule-table-wrap" role="region" aria-label="Historial de pagos de la simulación" tabindex="0" hidden>
+            <table class="room-schedule-table">
+              <thead><tr><th scope="col">Concepto</th><th scope="col">Importe</th><th scope="col">Estado</th></tr></thead>
+              <tbody><tr><td>Inscripción simulada · Agosto–diciembre 2026</td><td>$0.00 MXN</td><td>Sin cargo</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="mis-solicitudes" class="academic-catalog" aria-labelledby="myRequestsTitle">
+          <h2 id="myRequestsTitle">Mis solicitudes</h2>
+          <p><a class="portal-action" href="tramites.html">Abrir trámites →</a></p>
+          <p id="accountRequestsStatus" role="status">Cargando solicitudes…</p>
+          <div id="accountRequestsTable" class="room-schedule-table-wrap" role="region" aria-label="Solicitudes personales" tabindex="0" hidden>
+            <table class="room-schedule-table">
+              <thead><tr><th scope="col">Trámite</th><th scope="col">Ciclo</th><th scope="col">Fecha de registro</th><th scope="col">Folio</th></tr></thead>
+              <tbody id="accountRequestsRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-client.js"></script>
+  <script defer src="horarios-data.js"></script>
+  <script defer src="horarios-compartidos.js"></script>
+  <script defer src="cuenta.js"></script>
+</body>
+</html>
