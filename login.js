@@ -17,7 +17,6 @@ const authTabs = loginTab.closest('[role="tablist"]');
 const resetPanel = $('resetPanel');
 const resetForm = $('resetForm');
 let recoveringPassword = false;
-const acceptingInvite = document.documentElement.dataset.authFlow === 'invite';
 let careerLoadError = '';
 
 function setMessage(element, message = '', type = '') {
@@ -86,7 +85,6 @@ function currentAuthPageUrl() {
 
 function afterLoginUrl() {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('volver') === 'administracion') return 'admin.html';
   if (params.get('volver') === 'inscripcion') return 'cuenta.html#inscripcion';
   if (params.get('volver') !== 'tramites') return 'cuenta.html';
   const requestType = params.get('solicitud');
@@ -406,10 +404,6 @@ async function handlePasswordReset(event) {
   try {
     const { error } = await supabaseClient.auth.updateUser({ password });
     if (error) throw error;
-    if (acceptingInvite) {
-      window.location.href = 'admin.html';
-      return;
-    }
     recoveringPassword = false;
     resetForm.reset();
     resetPanel.hidden = true;
@@ -426,7 +420,6 @@ async function handlePasswordReset(event) {
 
 async function refreshSessionState() {
   const { data } = await supabaseClient.auth.getSession();
-  if (acceptingInvite && data?.session) showPasswordReset();
   logoutButton.classList.toggle('hidden', recoveringPassword || !data?.session);
 }
 

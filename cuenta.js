@@ -169,7 +169,6 @@
     $('accountProfile').textContent = '';
     $('accountRequestsRows').replaceChildren();
     $('accountLogout').hidden = true;
-    $('account-admin').hidden = true;
     $('accountLogin').hidden = false;
     status.hidden = false;
     status.textContent = message;
@@ -239,9 +238,6 @@
       status.hidden = true;
       if (window.location.hash === '#inscripcion') $('inscripcion').scrollIntoView();
       await Promise.all([
-        supabaseClient.rpc('itiz_es_administrador').then(({ data }) => {
-          if (ticket === revision) $('account-admin').hidden = data !== true;
-        }).catch(() => {}),
         loadProfile(activeId, ticket).catch(() => {
           if (ticket !== revision) return;
           status.textContent = 'Puedes elegir tu carrera y semestre manualmente.';
@@ -304,5 +300,5 @@
   });
   window.addEventListener('pageshow', (event) => { if (event.persisted) window.location.reload(); });
   renderHistory();
-  window.ITIZ_SCHEDULE.ready.then(init);
+  init();
 })();

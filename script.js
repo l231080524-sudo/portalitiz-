@@ -398,4 +398,4 @@ function init() {
   mapStage.addEventListener('touchend',stopTouchPan);
 }
 
-document.addEventListener('DOMContentLoaded', () => window.ITIZ_SCHEDULE.ready.then(init));
+document.addEventListener('DOMContentLoaded', init);

@@ -490,10 +490,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 #enrollment-courses small { color: var(--muted-foreground); font-weight: 400; }
 #enrollment-check:empty { margin: 0; }
 #history-print { align-self: end; }
-#admin-content { padding: 0; }
-#admin-account, #admin-sessions { margin-top: 18px; }
-.admin-slot { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; }
-.admin-slot .node-action-button { justify-self: start; }
 @media print {
   .printing-report .navbar, .printing-report .portal-hero, .printing-report #accountStatus,
   .printing-report #accountContent > :not(#historico), .printing-report #historico > :not(#history-report) { display: none; }
